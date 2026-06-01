@@ -1,0 +1,11 @@
+**/vendor/
+**/node_modules/
+**/.next/
+**/var/
+.env
+.env.local
+**/.env.local
+*.log
+playwright-report/
+test-results/
+.DS_Store
