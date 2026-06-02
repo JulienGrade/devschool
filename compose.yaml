@@ -1,0 +1,308 @@
+name: devschool
+x-api:
+  build:
+    context: .
+    dockerfile: infra/php/Dockerfile
+  restart: unless-stopped
+  environment:
+    APP_ENV: prod
+    APP_DEBUG: '0'
+    APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+    INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+    AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+    CATALOG_URL: http://catalog:8000
+  healthcheck: &id001
+    test:
+    - CMD
+    - php
+    - -r
+    - 'exit(@file_get_contents(''http://127.0.0.1:8000/health'') === false ? 1 : 0);'
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 20s
+services:
+  identity-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: identity
+      POSTGRES_DB: identity
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+    - identity-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U identity -d identity
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  identity:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: identity
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=identity-db;port=5432;dbname=identity
+      DATABASE_USER: identity
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      identity-db:
+        condition: service_healthy
+    healthcheck: *id001
+  catalog-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: catalog
+      POSTGRES_DB: catalog
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+    - catalog-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U catalog -d catalog
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  catalog:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: catalog
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=catalog-db;port=5432;dbname=catalog
+      DATABASE_USER: catalog
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      catalog-db:
+        condition: service_healthy
+    healthcheck: *id001
+  orders-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_DB: orders
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+    - orders-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U orders -d orders
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  orders:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: orders
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=orders-db;port=5432;dbname=orders
+      DATABASE_USER: orders
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      orders-db:
+        condition: service_healthy
+    healthcheck: *id001
+  learning-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: learning
+      POSTGRES_DB: learning
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+    - learning-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U learning -d learning
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  learning:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: learning
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=learning-db;port=5432;dbname=learning
+      DATABASE_USER: learning
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      learning-db:
+        condition: service_healthy
+    healthcheck: *id001
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+    - rabbitmq-data:/var/lib/rabbitmq
+    ports:
+    - 127.0.0.1:15672:15672
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  outbox-worker:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: orders
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=orders-db;port=5432;dbname=orders
+      DATABASE_USER: orders
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command:
+    - php
+    - bin/console
+    - app:outbox
+  learning-worker:
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+      args:
+        SERVICE: learning
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: '0'
+      APP_SECRET: ${APP_SECRET:?Copy .env.example to .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY}
+      AMQP_DSN: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/%2f
+      CATALOG_URL: http://catalog:8000
+      DATABASE_URL: pgsql:host=learning-db;port=5432;dbname=learning
+      DATABASE_USER: learning
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      learning-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command:
+    - php
+    - bin/console
+    - app:consume
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    volumes:
+    - ./infra/gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+    - 127.0.0.1:${GATEWAY_PORT:-8080}:8080
+    depends_on:
+      identity:
+        condition: service_healthy
+      catalog:
+        condition: service_healthy
+      orders:
+        condition: service_healthy
+      learning:
+        condition: service_healthy
+  storefront:
+    build:
+      context: .
+      dockerfile: infra/next/Dockerfile
+      args:
+        APP: storefront
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:${STOREFRONT_PORT:-3000}:3000
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      APP_ORIGIN: http://localhost:${STOREFRONT_PORT:-3000}
+      SESSION_COOKIE: devschool_storefront
+      COOKIE_SECURE: 'false'
+    depends_on:
+    - gateway
+  admin:
+    build:
+      context: .
+      dockerfile: infra/next/Dockerfile
+      args:
+        APP: admin
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:${ADMIN_PORT:-3001}:3000
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      APP_ORIGIN: http://localhost:${ADMIN_PORT:-3001}
+      SESSION_COOKIE: devschool_admin
+      COOKIE_SECURE: 'false'
+    depends_on:
+    - gateway
+volumes:
+  identity-db: {}
+  catalog-db: {}
+  orders-db: {}
+  learning-db: {}
+  rabbitmq-data: {}
