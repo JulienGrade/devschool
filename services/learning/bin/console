@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Dotenv\Dotenv;
+require dirname(__DIR__).'/vendor/autoload.php';
+if (is_file(dirname(__DIR__).'/.env')) (new Dotenv())->bootEnv(dirname(__DIR__).'/.env');
+$_ENV += getenv();
+(new Application(new Kernel($_ENV['APP_ENV'] ?? 'prod',false)))->run();

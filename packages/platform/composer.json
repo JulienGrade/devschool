@@ -1,0 +1,21 @@
+{
+  "name": "devschool/platform",
+  "description": "Shared technical primitives; no shared business tables",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "DevSchool\\Platform\\": "src/"
+    }
+  },
+  "require": {
+    "php": "^8.2",
+    "ext-pdo": "*",
+    "symfony/framework-bundle": "7.4.*",
+    "symfony/console": "7.4.*",
+    "symfony/dotenv": "7.4.*",
+    "symfony/yaml": "7.4.*",
+    "symfony/http-client": "7.4.*",
+    "firebase/php-jwt": "^6.11",
+    "php-amqplib/php-amqplib": "^3.7"
+  }
+}
