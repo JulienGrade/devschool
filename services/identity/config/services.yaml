@@ -11,3 +11,6 @@ services:
   DevSchool\Platform\MigrateCommand:
     arguments:
       $projectDir: '%kernel.project_dir%'
+  App\Controller\:
+    resource: '../src/Controller/'
+    tags: ['controller.service_arguments']
