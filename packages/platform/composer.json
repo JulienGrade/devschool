@@ -15,7 +15,7 @@
     "symfony/dotenv": "7.4.*",
     "symfony/yaml": "7.4.*",
     "symfony/http-client": "7.4.*",
-    "firebase/php-jwt": "^6.11",
+    "firebase/php-jwt": "^7.0",
     "php-amqplib/php-amqplib": "^3.7"
   }
 }
