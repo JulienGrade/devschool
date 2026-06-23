@@ -1,1 +1,3 @@
-export default function Page(){return <main><h1>DevSchool</h1><p>Votre espace de formation au développement.</p></main>;}
+import {Hero} from "@/components/Hero";
+import {Catalog} from "@/components/Catalog";
+export default function Page(){return <main><Hero/><Catalog/></main>;}
