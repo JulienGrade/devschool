@@ -1,0 +1,12 @@
+{
+  "table": "users",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000002",
+      "email": "alice@devschool.local",
+      "name": "Alice Martin",
+      "role": "student",
+      "password": "AliceDevSchool2026!"
+    }
+  ]
+}
