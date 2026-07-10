@@ -1,0 +1,12 @@
+{
+  "table": "users",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000001",
+      "email": "admin@devschool.local",
+      "name": "Julien · Équipe DevSchool",
+      "role": "admin",
+      "password": "AdminDevSchool2026!"
+    }
+  ]
+}
