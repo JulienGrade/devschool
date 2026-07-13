@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000003ec",
+      "course_id": "00000000000000000000000000000065",
+      "position": 4,
+      "title": "Prouver les accès autorisés",
+      "content": "Parcours : Construire une API Symfony\nÉtape 4 sur 4 — Prouver les accès autorisés\n\nUn test utile vérifie une règle observable. Préparez deux utilisateurs, faites créer une ressource au premier et tentez sa lecture avec le second.\n\nUne réponse 404 peut masquer l’existence d’une ressource personnelle. Un rôle administrateur ne donne pas automatiquement accès à tout : chaque endpoint définit son besoin.\n\nÀ vous de jouer\nTestez une requête sans jeton, un jeton expiré, un rôle insuffisant et un propriétaire valide. Vérifiez aussi qu’aucune réponse ne révèle un hash de mot de passe."
+    }
+  ]
+}
