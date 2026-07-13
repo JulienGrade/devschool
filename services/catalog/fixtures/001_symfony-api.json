@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000065",
+      "slug": "symfony-api",
+      "title": "Construire une API Symfony",
+      "summary": "Transformez un besoin métier en API structurée : routes, validation, persistance et tests. Votre fil rouge : un petit outil de suivi de projets.",
+      "category": "Symfony",
+      "level": "Intermédiaire",
+      "price_cents": 7900,
+      "duration_hours": 12,
+      "published": true
+    }
+  ]
+}
