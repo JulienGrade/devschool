@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000003e9",
+      "course_id": "00000000000000000000000000000065",
+      "position": 1,
+      "title": "Du besoin à la route",
+      "content": "Parcours : Construire une API Symfony\nÉtape 1 sur 4 — Du besoin à la route\n\nUne route associe une méthode HTTP et un chemin à une action. Commencez par nommer une ressource métier, par exemple un projet.\n\nExemple : GET /api/projects retourne une collection ; POST /api/projects demande une création. Le contrôleur traduit HTTP puis délègue le travail métier.\n\nÀ vous de jouer\nDécrivez les réponses attendues pour une collection vide, un identifiant inconnu et une création valide. Comparez 200, 201 et 404.\n\nPoint de contrôle\nUne action HTTP reste courte. Les règles qui doivent être réutilisées ne dépendent pas directement de Request."
+    }
+  ]
+}
