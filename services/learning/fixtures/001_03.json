@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000003eb",
+      "course_id": "00000000000000000000000000000065",
+      "position": 3,
+      "title": "Persister sans fuite de responsabilité",
+      "content": "Parcours : Construire une API Symfony\nÉtape 3 sur 4 — Persister sans fuite de responsabilité\n\nLa base d’un service lui appartient. Une transaction rassemble les écritures qui doivent réussir ou échouer ensemble. Une contrainte UNIQUE protège aussi contre deux requêtes simultanées.\n\nExemple : créer une commande et son événement dans une même transaction évite un paiement confirmé sans trace à transmettre.\n\nÀ vous de jouer\nAjoutez une contrainte d’unicité à votre modèle puis essayez de créer deux fois la même ressource. Traduisez le conflit SQL en réponse HTTP compréhensible."
+    }
+  ]
+}
