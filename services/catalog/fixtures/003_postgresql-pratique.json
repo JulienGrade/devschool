@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000067",
+      "slug": "postgresql-pratique",
+      "title": "SQL : faire parler vos données",
+      "summary": "Passez des tables aux réponses utiles. Modélisez un catalogue, écrivez vos premières jointures et sécurisez vos modifications avec des transactions PostgreSQL.",
+      "category": "Données",
+      "level": "Débutant",
+      "price_cents": 4900,
+      "duration_hours": 8,
+      "published": true
+    }
+  ]
+}
