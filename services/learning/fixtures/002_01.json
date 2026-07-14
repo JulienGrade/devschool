@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000007d1",
+      "course_id": "00000000000000000000000000000066",
+      "position": 1,
+      "title": "Composer une interface lisible",
+      "content": "Parcours : Des idées aux interfaces avec Next.js\nÉtape 1 sur 4 — Composer une interface lisible\n\nDécoupez une page selon ses responsabilités visibles : navigation, recherche, liste de résultats, détail et actions. Un composant reçoit des données explicites et remonte une intention.\n\nÀ vous de jouer\nDessinez trois états du catalogue : chargement, résultats et collection vide. Définissez le texte et l’action utile de chaque état.\n\nPoint de contrôle\nUn état vide ne ressemble pas à une panne. Une erreur permet de comprendre ce qui bloque et comment recommencer."
+    }
+  ]
+}
