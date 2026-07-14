@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000007d4",
+      "course_id": "00000000000000000000000000000066",
+      "position": 4,
+      "title": "Tester le parcours réel",
+      "content": "Parcours : Des idées aux interfaces avec Next.js\nÉtape 4 sur 4 — Tester le parcours réel\n\nLe parcours commence avant le clic et continue après la réponse serveur. Vérifiez le focus, les messages d’erreur, les petits écrans et le retour après rechargement.\n\nÀ vous de jouer\nEffectuez un achat uniquement au clavier. Simulez ensuite une coupure réseau lors de la confirmation et recommencez avec la même intention de commande.\n\nPoint de contrôle\nUn double clic ou un nouvel essai ne doit pas créer deux achats. La protection principale se trouve côté serveur."
+    }
+  ]
+}
