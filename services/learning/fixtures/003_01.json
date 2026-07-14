@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000bb9",
+      "course_id": "00000000000000000000000000000067",
+      "position": 1,
+      "title": "Modéliser les bonnes contraintes",
+      "content": "Parcours : SQL : faire parler vos données\nÉtape 1 sur 4 — Modéliser les bonnes contraintes\n\nUne table rassemble des faits sur une même notion. Une clé primaire identifie une ligne. Les contraintes NOT NULL, CHECK et UNIQUE expriment des règles indépendantes de l’interface.\n\nExemple\nCREATE TABLE product (id INTEGER PRIMARY KEY, title TEXT NOT NULL, price_cents INTEGER CHECK (price_cents >= 0));\n\nÀ vous de jouer\nInsérez un prix négatif puis un prix valide. Expliquez pourquoi une règle conservée dans la base protège plusieurs clients en même temps."
+    }
+  ]
+}
