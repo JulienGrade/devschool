@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000007d2",
+      "course_id": "00000000000000000000000000000066",
+      "position": 2,
+      "title": "Formulaires : des intentions aux données",
+      "content": "Parcours : Des idées aux interfaces avec Next.js\nÉtape 2 sur 4 — Formulaires : des intentions aux données\n\nAssociez chaque champ à un label visible. Les attributs required, minLength et type=\"email\" améliorent la saisie. Ils ne remplacent pas la validation du serveur.\n\nÀ vous de jouer\nCréez un formulaire avec une adresse e-mail et un mot de passe. Désactivez le bouton pendant l’envoi et placez le message d’erreur près de l’action.\n\nPoint de contrôle\nLe formulaire reste utilisable au clavier et conserve les données après une erreur récupérable."
+    }
+  ]
+}
