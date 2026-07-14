@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "000000000000000000000000000007d3",
+      "course_id": "00000000000000000000000000000066",
+      "position": 3,
+      "title": "Éviter les réponses périmées",
+      "content": "Parcours : Des idées aux interfaces avec Next.js\nÉtape 3 sur 4 — Éviter les réponses périmées\n\nDeux recherches peuvent finir dans un ordre différent de celui de leur départ. Une requête ancienne ne doit pas écraser le résultat récent.\n\nExemple\nconst controller = new AbortController();\nfetch(url, { signal: controller.signal });\n// Lors du nettoyage : controller.abort();\n\nÀ vous de jouer\nSimulez une réponse lente puis saisissez une nouvelle recherche. Vérifiez que le dernier choix reste affiché."
+    }
+  ]
+}
