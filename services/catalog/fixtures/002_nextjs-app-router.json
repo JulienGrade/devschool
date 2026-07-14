@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000066",
+      "slug": "nextjs-app-router",
+      "title": "Des idées aux interfaces avec Next.js",
+      "summary": "Créez une interface qui répond aux vraies attentes de ses utilisateurs. App Router, formulaires, état et échanges avec une API : tout prend forme dans un même projet.",
+      "category": "Frontend",
+      "level": "Intermédiaire",
+      "price_cents": 6900,
+      "duration_hours": 10,
+      "published": true
+    }
+  ]
+}
