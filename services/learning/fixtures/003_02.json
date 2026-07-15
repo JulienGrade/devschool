@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000bba",
+      "course_id": "00000000000000000000000000000067",
+      "position": 2,
+      "title": "Joindre pour répondre à une question",
+      "content": "Parcours : SQL : faire parler vos données\nÉtape 2 sur 4 — Joindre pour répondre à une question\n\nUne jointure rapproche des lignes selon une relation. INNER JOIN conserve les correspondances. LEFT JOIN conserve également les lignes de gauche sans correspondance.\n\nExemple\nSELECT c.id, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.id;\n\nÀ vous de jouer\nPréparez un client sans commande et vérifiez que le compteur vaut zéro. Comparez COUNT(o.id) et COUNT(*)."
+    }
+  ]
+}
