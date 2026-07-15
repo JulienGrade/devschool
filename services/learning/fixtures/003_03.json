@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000bbb",
+      "course_id": "00000000000000000000000000000067",
+      "position": 3,
+      "title": "Lire un plan avant d’optimiser",
+      "content": "Parcours : SQL : faire parler vos données\nÉtape 3 sur 4 — Lire un plan avant d’optimiser\n\nEXPLAIN décrit la stratégie de PostgreSQL. EXPLAIN ANALYZE exécute la requête et mesure son travail. Sur une petite table, un parcours séquentiel peut être plus efficace qu’un index.\n\nÀ vous de jouer\nFiltrez une collection sur une colonne fréquente, observez le plan puis ajoutez un index. Comparez les résultats sur un volume suffisant et relancez ANALYZE après des insertions importantes.\n\nPoint de contrôle\nUn index accélère certains accès mais ajoute un coût d’écriture et de stockage."
+    }
+  ]
+}
