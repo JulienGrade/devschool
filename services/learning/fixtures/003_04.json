@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000bbc",
+      "course_id": "00000000000000000000000000000067",
+      "position": 4,
+      "title": "Transactions et concurrence",
+      "content": "Parcours : SQL : faire parler vos données\nÉtape 4 sur 4 — Transactions et concurrence\n\nBEGIN démarre une transaction ; COMMIT valide ; ROLLBACK annule. Les verrous de ligne avec FOR UPDATE empêchent deux traitements de modifier simultanément le même état métier.\n\nÀ vous de jouer\nOuvrez deux sessions. Dans la première, verrouillez une commande sans valider. Dans la seconde, tentez de payer cette commande. Observez l’attente puis validez la première session.\n\nPoint de contrôle\nLe niveau d’isolation et les contraintes complètent le code applicatif pour maintenir les invariants."
+    }
+  ]
+}
