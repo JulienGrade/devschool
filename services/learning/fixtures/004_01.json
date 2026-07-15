@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000fa1",
+      "course_id": "00000000000000000000000000000068",
+      "position": 1,
+      "title": "Un environnement explicite",
+      "content": "Parcours : Docker : un environnement qui tient la route\nÉtape 1 sur 4 — Un environnement explicite\n\nDécrivez les composants, leurs variables et les dépendances de disponibilité. Une image contient le programme ; un conteneur est une instance en cours d’exécution.\n\nExemple\ndocker compose build\ndocker compose up -d\ndocker compose ps\n\nÀ vous de jouer\nListez les ports accessibles depuis votre machine et ceux qui restent dans le réseau Compose. Justifiez chaque port exposé."
+    }
+  ]
+}
