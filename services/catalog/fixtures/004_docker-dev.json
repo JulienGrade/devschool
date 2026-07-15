@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000068",
+      "slug": "docker-dev",
+      "title": "Docker : un environnement qui tient la route",
+      "summary": "Arrêtez les « chez moi ça marche ». Composez votre environnement, comprenez vos volumes et apprenez à diagnostiquer les échanges entre vos conteneurs.",
+      "category": "DevOps",
+      "level": "Débutant",
+      "price_cents": 5900,
+      "duration_hours": 9,
+      "published": true
+    }
+  ]
+}
