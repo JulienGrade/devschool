@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000fa2",
+      "course_id": "00000000000000000000000000000068",
+      "position": 2,
+      "title": "Conserver les bonnes données",
+      "content": "Parcours : Docker : un environnement qui tient la route\nÉtape 2 sur 4 — Conserver les bonnes données\n\nUn volume conserve les données au-delà du remplacement d’un conteneur. Le code et les dépendances sont reconstruisibles ; les données métier ne le sont pas toujours.\n\nÀ vous de jouer\nCréez une donnée, arrêtez la stack avec docker compose down, puis redémarrez. Vérifiez sa présence. Identifiez l’effet destructeur de l’option -v avant toute utilisation.\n\nPoint de contrôle\nUn volume n’est pas une sauvegarde. Testez aussi la restauration."
+    }
+  ]
+}
