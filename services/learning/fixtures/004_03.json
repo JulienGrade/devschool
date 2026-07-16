@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000fa3",
+      "course_id": "00000000000000000000000000000068",
+      "position": 3,
+      "title": "Automatiser les contrôles utiles",
+      "content": "Parcours : Docker : un environnement qui tient la route\nÉtape 3 sur 4 — Automatiser les contrôles utiles\n\nUne pipeline sépare les erreurs de syntaxe, les erreurs de type et les erreurs métier. Les dépendances verrouillées limitent les différences entre la machine de développement et la CI.\n\nÀ vous de jouer\nConstruisez les deux fronts, vérifiez les fichiers PHP puis lancez un scénario API contre une stack isolée. Conservez les sorties utiles en cas d’échec.\n\nPoint de contrôle\nUn job vert indique ce qui a été testé, pas une absence universelle de défauts."
+    }
+  ]
+}
