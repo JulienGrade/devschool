@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000138a",
+      "course_id": "00000000000000000000000000000069",
+      "position": 2,
+      "title": "Une promesse représente un résultat futur",
+      "content": "Parcours : TypeScript, les bons réflexes\nÉtape 2 sur 4 — Une promesse représente un résultat futur\n\nawait attend le résultat d’une promesse sans bloquer toute la boucle d’événements. Promise.all rassemble des opérations indépendantes mais échoue dès qu’une promesse est rejetée.\n\nÀ vous de jouer\nChargez le catalogue et les commandes en parallèle pour un tableau de bord. Définissez ce qui doit rester affiché si une seule source échoue.\n\nPoint de contrôle\nUne dépendance entre deux opérations exige une séquence explicite."
+    }
+  ]
+}
