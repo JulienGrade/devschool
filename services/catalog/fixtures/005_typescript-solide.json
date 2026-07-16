@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000069",
+      "slug": "typescript-solide",
+      "title": "TypeScript, les bons réflexes",
+      "summary": "Donnez du sens aux données qui traversent votre application. Types, unions, validation à la frontière et fonctions lisibles : des réflexes qui changent votre quotidien.",
+      "category": "JavaScript",
+      "level": "Débutant",
+      "price_cents": 3900,
+      "duration_hours": 6,
+      "published": true
+    }
+  ]
+}
