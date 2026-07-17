@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001773",
+      "course_id": "0000000000000000000000000000006a",
+      "position": 3,
+      "title": "Préparer les redélivraisons",
+      "content": "Parcours : Microservices : les événements en pratique\nÉtape 3 sur 4 — Préparer les redélivraisons\n\nUn message peut être livré plusieurs fois. Une confirmation perdue ou un arrêt entre publication et validation SQL suffit à provoquer une redélivraison.\n\nÀ vous de jouer\nEnvoyez deux fois le même événement avec le même identifiant. Vérifiez qu’un seul accès existe. Testez ensuite un nouvel identifiant pour une formation déjà acquise.\n\nPoint de contrôle\nLe marquage de l’événement traité et l’écriture métier doivent partager la même transaction."
+    }
+  ]
+}
