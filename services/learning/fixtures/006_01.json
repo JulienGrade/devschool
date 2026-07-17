@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001771",
+      "course_id": "0000000000000000000000000000006a",
+      "position": 1,
+      "title": "Nommer les responsabilités",
+      "content": "Parcours : Microservices : les événements en pratique\nÉtape 1 sur 4 — Nommer les responsabilités\n\nDécoupez les services selon les responsabilités métier et les besoins d’autonomie. Le catalogue décrit ce qui est vendu ; les commandes conservent ce qui a été acheté ; l’apprentissage gère les accès et la progression.\n\nÀ vous de jouer\nClassez les données prix courant, prix acheté, titre acheté et leçon terminée. Pour chaque donnée, désignez un propriétaire unique.\n\nPoint de contrôle\nUn service n’effectue pas de jointure SQL dans la base d’un autre service."
+    }
+  ]
+}
