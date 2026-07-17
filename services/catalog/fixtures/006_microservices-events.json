@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006a",
+      "slug": "microservices-events",
+      "title": "Microservices : les événements en pratique",
+      "summary": "Suivez une commande d’un service à l’autre. Découvrez les vrais enjeux des événements : pannes, redélivraisons, outbox, idempotence et cohérence éventuelle.",
+      "category": "Architecture",
+      "level": "Avancé",
+      "price_cents": 9900,
+      "duration_hours": 14,
+      "published": true
+    }
+  ]
+}
