@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001774",
+      "course_id": "0000000000000000000000000000006a",
+      "position": 4,
+      "title": "Faire évoluer un contrat",
+      "content": "Parcours : Microservices : les événements en pratique\nÉtape 4 sur 4 — Faire évoluer un contrat\n\nUn événement versionné explicite sa structure. Ajouter un champ facultatif est souvent compatible ; retirer ou modifier un champ requis demande une stratégie de transition.\n\nÀ vous de jouer\nProposez une version 2 de order.paid avec une devise. Décrivez comment un ancien consommateur doit se comporter. Préparez un message invalide et observez son placement en DLQ.\n\nPoint de contrôle\nDocumentez le rejeu, la surveillance et les limites de rétention des événements."
+    }
+  ]
+}
