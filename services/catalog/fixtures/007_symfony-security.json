@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006b",
+      "slug": "symfony-security",
+      "title": "Protéger une API Symfony",
+      "summary": "Distinguez authentification et autorisation. Protégez les ressources personnelles, validez les entrées et testez les accès refusés dans une API Symfony.",
+      "category": "Symfony",
+      "level": "Avancé",
+      "price_cents": 8900,
+      "duration_hours": 12,
+      "published": true
+    }
+  ]
+}
