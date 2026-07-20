@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006c",
+      "slug": "react-accessible",
+      "title": "React : des interfaces pour tout le monde",
+      "summary": "Concevez des composants accessibles au clavier, des formulaires explicites et des états de chargement utiles. Testez votre interface au-delà du parcours idéal.",
+      "category": "Frontend",
+      "level": "Intermédiaire",
+      "price_cents": 5900,
+      "duration_hours": 8,
+      "published": true
+    }
+  ]
+}
