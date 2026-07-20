@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001b5a",
+      "course_id": "0000000000000000000000000000006b",
+      "position": 2,
+      "title": "Valider à la frontière",
+      "content": "Parcours : Protéger une API Symfony\nÉtape 2 sur 4 — Valider à la frontière\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Distinguez authentification et autorisation. Protégez les ressources personnelles, validez les entrées et testez les accès refusés dans une API Symfony.\n\nUne entrée JSON reste une donnée externe. Un champ présent peut avoir le mauvais type, une taille excessive ou une valeur interdite.\n\nExemple : price_cents doit être un entier positif ; une chaîne \"4900\" ne respecte pas le contrat même si son affichage semble correct.\n\nÀ vous de jouer\nPréparez quatre requêtes : champ manquant, type incorrect, limite dépassée et entrée valide. Notez le statut HTTP et le message renvoyé.\n\nPoint de contrôle\nL’interface aide la saisie ; le serveur applique toujours les règles."
+    }
+  ]
+}
