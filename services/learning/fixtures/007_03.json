@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001b5b",
+      "course_id": "0000000000000000000000000000006b",
+      "position": 3,
+      "title": "Persister sans fuite de responsabilité",
+      "content": "Parcours : Protéger une API Symfony\nÉtape 3 sur 4 — Persister sans fuite de responsabilité\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Distinguez authentification et autorisation. Protégez les ressources personnelles, validez les entrées et testez les accès refusés dans une API Symfony.\n\nLa base d’un service lui appartient. Une transaction rassemble les écritures qui doivent réussir ou échouer ensemble. Une contrainte UNIQUE protège aussi contre deux requêtes simultanées.\n\nExemple : créer une commande et son événement dans une même transaction évite un paiement confirmé sans trace à transmettre.\n\nÀ vous de jouer\nAjoutez une contrainte d’unicité à votre modèle puis essayez de créer deux fois la même ressource. Traduisez le conflit SQL en réponse HTTP compréhensible."
+    }
+  ]
+}
