@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006d",
+      "slug": "postgresql-index",
+      "title": "PostgreSQL : lire un plan et choisir un index",
+      "summary": "Mesurez avant d’optimiser. Préparez un jeu de données, lisez EXPLAIN et comparez les effets d’un index sur vos lectures et vos écritures.",
+      "category": "Données",
+      "level": "Avancé",
+      "price_cents": 7900,
+      "duration_hours": 10,
+      "published": true
+    }
+  ]
+}
