@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002329",
+      "course_id": "0000000000000000000000000000006d",
+      "position": 1,
+      "title": "Modéliser les bonnes contraintes",
+      "content": "Parcours : PostgreSQL : lire un plan et choisir un index\nÉtape 1 sur 4 — Modéliser les bonnes contraintes\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Mesurez avant d’optimiser. Préparez un jeu de données, lisez EXPLAIN et comparez les effets d’un index sur vos lectures et vos écritures.\n\nUne table rassemble des faits sur une même notion. Une clé primaire identifie une ligne. Les contraintes NOT NULL, CHECK et UNIQUE expriment des règles indépendantes de l’interface.\n\nExemple\nCREATE TABLE product (id INTEGER PRIMARY KEY, title TEXT NOT NULL, price_cents INTEGER CHECK (price_cents >= 0));\n\nÀ vous de jouer\nInsérez un prix négatif puis un prix valide. Expliquez pourquoi une règle conservée dans la base protège plusieurs clients en même temps."
+    }
+  ]
+}
