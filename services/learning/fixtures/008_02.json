@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001f42",
+      "course_id": "0000000000000000000000000000006c",
+      "position": 2,
+      "title": "Formulaires : des intentions aux données",
+      "content": "Parcours : React : des interfaces pour tout le monde\nÉtape 2 sur 4 — Formulaires : des intentions aux données\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Concevez des composants accessibles au clavier, des formulaires explicites et des états de chargement utiles. Testez votre interface au-delà du parcours idéal.\n\nAssociez chaque champ à un label visible. Les attributs required, minLength et type=\"email\" améliorent la saisie. Ils ne remplacent pas la validation du serveur.\n\nÀ vous de jouer\nCréez un formulaire avec une adresse e-mail et un mot de passe. Désactivez le bouton pendant l’envoi et placez le message d’erreur près de l’action.\n\nPoint de contrôle\nLe formulaire reste utilisable au clavier et conserve les données après une erreur récupérable."
+    }
+  ]
+}
