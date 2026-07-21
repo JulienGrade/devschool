@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001f43",
+      "course_id": "0000000000000000000000000000006c",
+      "position": 3,
+      "title": "Éviter les réponses périmées",
+      "content": "Parcours : React : des interfaces pour tout le monde\nÉtape 3 sur 4 — Éviter les réponses périmées\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Concevez des composants accessibles au clavier, des formulaires explicites et des états de chargement utiles. Testez votre interface au-delà du parcours idéal.\n\nDeux recherches peuvent finir dans un ordre différent de celui de leur départ. Une requête ancienne ne doit pas écraser le résultat récent.\n\nExemple\nconst controller = new AbortController();\nfetch(url, { signal: controller.signal });\n// Lors du nettoyage : controller.abort();\n\nÀ vous de jouer\nSimulez une réponse lente puis saisissez une nouvelle recherche. Vérifiez que le dernier choix reste affiché."
+    }
+  ]
+}
