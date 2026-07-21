@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000001f44",
+      "course_id": "0000000000000000000000000000006c",
+      "position": 4,
+      "title": "Tester le parcours réel",
+      "content": "Parcours : React : des interfaces pour tout le monde\nÉtape 4 sur 4 — Tester le parcours réel\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Concevez des composants accessibles au clavier, des formulaires explicites et des états de chargement utiles. Testez votre interface au-delà du parcours idéal.\n\nLe parcours commence avant le clic et continue après la réponse serveur. Vérifiez le focus, les messages d’erreur, les petits écrans et le retour après rechargement.\n\nÀ vous de jouer\nEffectuez un achat uniquement au clavier. Simulez ensuite une coupure réseau lors de la confirmation et recommencez avec la même intention de commande.\n\nPoint de contrôle\nUn double clic ou un nouvel essai ne doit pas créer deux achats. La protection principale se trouve côté serveur."
+    }
+  ]
+}
