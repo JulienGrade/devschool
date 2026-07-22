@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002712",
+      "course_id": "0000000000000000000000000000006e",
+      "position": 2,
+      "title": "Conserver les bonnes données",
+      "content": "Parcours : Construire sa première pipeline CI\nÉtape 2 sur 4 — Conserver les bonnes données\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Transformez vos contrôles manuels en étapes reproductibles. Construisez les applications, vérifiez les contrats et conservez des preuves de validation utiles.\n\nUn volume conserve les données au-delà du remplacement d’un conteneur. Le code et les dépendances sont reconstruisibles ; les données métier ne le sont pas toujours.\n\nÀ vous de jouer\nCréez une donnée, arrêtez la stack avec docker compose down, puis redémarrez. Vérifiez sa présence. Identifiez l’effet destructeur de l’option -v avant toute utilisation.\n\nPoint de contrôle\nUn volume n’est pas une sauvegarde. Testez aussi la restauration."
+    }
+  ]
+}
