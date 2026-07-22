@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002713",
+      "course_id": "0000000000000000000000000000006e",
+      "position": 3,
+      "title": "Automatiser les contrôles utiles",
+      "content": "Parcours : Construire sa première pipeline CI\nÉtape 3 sur 4 — Automatiser les contrôles utiles\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Transformez vos contrôles manuels en étapes reproductibles. Construisez les applications, vérifiez les contrats et conservez des preuves de validation utiles.\n\nUne pipeline sépare les erreurs de syntaxe, les erreurs de type et les erreurs métier. Les dépendances verrouillées limitent les différences entre la machine de développement et la CI.\n\nÀ vous de jouer\nConstruisez les deux fronts, vérifiez les fichiers PHP puis lancez un scénario API contre une stack isolée. Conservez les sorties utiles en cas d’échec.\n\nPoint de contrôle\nUn job vert indique ce qui a été testé, pas une absence universelle de défauts."
+    }
+  ]
+}
