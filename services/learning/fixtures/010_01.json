@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002711",
+      "course_id": "0000000000000000000000000000006e",
+      "position": 1,
+      "title": "Un environnement explicite",
+      "content": "Parcours : Construire sa première pipeline CI\nÉtape 1 sur 4 — Un environnement explicite\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Transformez vos contrôles manuels en étapes reproductibles. Construisez les applications, vérifiez les contrats et conservez des preuves de validation utiles.\n\nDécrivez les composants, leurs variables et les dépendances de disponibilité. Une image contient le programme ; un conteneur est une instance en cours d’exécution.\n\nExemple\ndocker compose build\ndocker compose up -d\ndocker compose ps\n\nÀ vous de jouer\nListez les ports accessibles depuis votre machine et ceux qui restent dans le réseau Compose. Justifiez chaque port exposé."
+    }
+  ]
+}
