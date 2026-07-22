@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006e",
+      "slug": "ci-pipeline",
+      "title": "Construire sa première pipeline CI",
+      "summary": "Transformez vos contrôles manuels en étapes reproductibles. Construisez les applications, vérifiez les contrats et conservez des preuves de validation utiles.",
+      "category": "DevOps",
+      "level": "Intermédiaire",
+      "price_cents": 6900,
+      "duration_hours": 9,
+      "published": true
+    }
+  ]
+}
