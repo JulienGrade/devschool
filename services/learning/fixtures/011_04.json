@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002afc",
+      "course_id": "0000000000000000000000000000006f",
+      "position": 4,
+      "title": "Maîtriser les erreurs et les annulations",
+      "content": "Parcours : Asynchrone JavaScript, sans détour\nÉtape 4 sur 4 — Maîtriser les erreurs et les annulations\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Comprenez les promesses, annulez les requêtes devenues inutiles et maîtrisez les erreurs réseau. Un atelier concret pour des interfaces plus fiables.\n\nUne erreur réseau, une réponse HTTP 400 et une annulation volontaire n’ont pas la même signification. Vérifiez response.ok avant d’utiliser le corps.\n\nÀ vous de jouer\nCréez une fonction fetchJson qui traduit les erreurs HTTP en messages utiles. Ajoutez un signal d’annulation et empêchez un double envoi tant que la première opération est en cours.\n\nPoint de contrôle\nToujours rétablir l’état de chargement dans finally."
+    }
+  ]
+}
