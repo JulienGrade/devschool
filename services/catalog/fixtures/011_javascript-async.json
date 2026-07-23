@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "0000000000000000000000000000006f",
+      "slug": "javascript-async",
+      "title": "Asynchrone JavaScript, sans détour",
+      "summary": "Comprenez les promesses, annulez les requêtes devenues inutiles et maîtrisez les erreurs réseau. Un atelier concret pour des interfaces plus fiables.",
+      "category": "JavaScript",
+      "level": "Intermédiaire",
+      "price_cents": 4900,
+      "duration_hours": 7,
+      "published": true
+    }
+  ]
+}
