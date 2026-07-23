@@ -1,0 +1,16 @@
+{
+  "table": "courses",
+  "rows": [
+    {
+      "id": "00000000000000000000000000000070",
+      "slug": "architecture-contracts",
+      "title": "Des contrats pour des services autonomes",
+      "summary": "Concevez des frontières explicites, documentez les échanges et préparez les évolutions compatibles. Apprenez à garder vos services autonomes sans perdre le fil métier.",
+      "category": "Architecture",
+      "level": "Avancé",
+      "price_cents": 8900,
+      "duration_hours": 11,
+      "published": true
+    }
+  ]
+}
