@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002afa",
+      "course_id": "0000000000000000000000000000006f",
+      "position": 2,
+      "title": "Une promesse représente un résultat futur",
+      "content": "Parcours : Asynchrone JavaScript, sans détour\nÉtape 2 sur 4 — Une promesse représente un résultat futur\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Comprenez les promesses, annulez les requêtes devenues inutiles et maîtrisez les erreurs réseau. Un atelier concret pour des interfaces plus fiables.\n\nawait attend le résultat d’une promesse sans bloquer toute la boucle d’événements. Promise.all rassemble des opérations indépendantes mais échoue dès qu’une promesse est rejetée.\n\nÀ vous de jouer\nChargez le catalogue et les commandes en parallèle pour un tableau de bord. Définissez ce qui doit rester affiché si une seule source échoue.\n\nPoint de contrôle\nUne dépendance entre deux opérations exige une séquence explicite."
+    }
+  ]
+}
