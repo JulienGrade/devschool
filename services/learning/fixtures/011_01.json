@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002af9",
+      "course_id": "0000000000000000000000000000006f",
+      "position": 1,
+      "title": "Des types pour exprimer les intentions",
+      "content": "Parcours : Asynchrone JavaScript, sans détour\nÉtape 1 sur 4 — Des types pour exprimer les intentions\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Comprenez les promesses, annulez les requêtes devenues inutiles et maîtrisez les erreurs réseau. Un atelier concret pour des interfaces plus fiables.\n\nUn type décrit les valeurs attendues dans le code. Une union peut exprimer les états possibles : pending, paid ou declined. Évitez les booléens qui permettent des combinaisons incohérentes.\n\nExemple\ntype PaymentState = \"pending\" | \"paid\" | \"declined\";\n\nÀ vous de jouer\nRemplacez trois indicateurs isPaid, isPending et hasFailed par un état unique. Écrivez le libellé visible de chaque état."
+    }
+  ]
+}
