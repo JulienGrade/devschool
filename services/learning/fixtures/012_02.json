@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002ee2",
+      "course_id": "00000000000000000000000000000070",
+      "position": 2,
+      "title": "Un événement annonce un fait",
+      "content": "Parcours : Des contrats pour des services autonomes\nÉtape 2 sur 4 — Un événement annonce un fait\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Concevez des frontières explicites, documentez les échanges et préparez les évolutions compatibles. Apprenez à garder vos services autonomes sans perdre le fil métier.\n\norder.paid annonce un fait déjà enregistré. Le consommateur choisit ce que ce fait implique dans son domaine. Une commande demande une action ; un événement décrit ce qui est arrivé.\n\nÀ vous de jouer\nDessinez les échanges entre commandes et apprentissage. Indiquez à quel instant le client peut voir sa commande payée mais pas encore son accès.\n\nPoint de contrôle\nLa cohérence éventuelle doit être compréhensible dans l’interface."
+    }
+  ]
+}
