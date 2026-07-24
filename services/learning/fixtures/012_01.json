@@ -1,0 +1,12 @@
+{
+  "table": "lessons",
+  "rows": [
+    {
+      "id": "00000000000000000000000000002ee1",
+      "course_id": "00000000000000000000000000000070",
+      "position": 1,
+      "title": "Nommer les responsabilités",
+      "content": "Parcours : Des contrats pour des services autonomes\nÉtape 1 sur 4 — Nommer les responsabilités\n\nApprofondissement\nReliez cet exercice aux contraintes du parcours : Concevez des frontières explicites, documentez les échanges et préparez les évolutions compatibles. Apprenez à garder vos services autonomes sans perdre le fil métier.\n\nDécoupez les services selon les responsabilités métier et les besoins d’autonomie. Le catalogue décrit ce qui est vendu ; les commandes conservent ce qui a été acheté ; l’apprentissage gère les accès et la progression.\n\nÀ vous de jouer\nClassez les données prix courant, prix acheté, titre acheté et leçon terminée. Pour chaque donnée, désignez un propriétaire unique.\n\nPoint de contrôle\nUn service n’effectue pas de jointure SQL dans la base d’un autre service."
+    }
+  ]
+}
