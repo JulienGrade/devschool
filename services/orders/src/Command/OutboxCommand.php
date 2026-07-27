@@ -16,18 +16,18 @@ final class OutboxCommand extends Command
         $connection=null;$channel=null;$backoff=1;
         while (true) {
             try {
-                if (!$connection) {$connection=Broker::connect();$channel=$connection->channel();Broker::topology($channel);$channel->confirm_select();}
+                if (!$connection) {$connection=Broker::connect();$channel=$connection->channel();Broker::topology($channel);$channel->confirm_select();$channel->set_nack_handler(static function () {throw new \RuntimeException('Broker rejected event');});$channel->set_return_listener(static function () {throw new \RuntimeException('Event is unroutable');});}
                 $published=$this->db->transaction(function () use ($channel) {
                     $e=$this->db->one('SELECT id,payload FROM outbox WHERE published_at IS NULL ORDER BY created_at,id FOR UPDATE SKIP LOCKED LIMIT 1');
                     if (!$e) return false;
                     $message=new AMQPMessage($e['payload'],['content_type'=>'application/json','delivery_mode'=>AMQPMessage::DELIVERY_MODE_PERSISTENT,'message_id'=>$e['id']]);
-                    $channel->basic_publish($message,'devschool.events','order.paid');
+                    $channel->basic_publish($message,'devschool.events','order.paid',true);
                     // A nack or confirmation timeout throws; the SQL transaction rolls back.
                     $channel->wait_for_pending_acks_returns(10);
                     $this->db->run('UPDATE outbox SET published_at=now() WHERE id=?',[$e['id']]);return true;
                 });
                 $backoff=1;
-                if (!$published) {if ($input->getOption('once')) {$connection->close();return Command::SUCCESS;} usleep(500000);$channel->checkHeartBeat();}
+                if (!$published) {if ($input->getOption('once')) {$connection->close();return Command::SUCCESS;} usleep(500000);$connection->checkHeartBeat();}
             } catch (\Throwable $e) {
                 $output->writeln('Outbox retry: '.$e->getMessage());
                 try {$connection?->close();} catch (\Throwable) {} $connection=null;
