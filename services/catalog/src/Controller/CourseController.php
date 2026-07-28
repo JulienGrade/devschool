@@ -25,6 +25,13 @@ final class CourseController
         $c=$this->db->one('SELECT * FROM courses WHERE slug=? AND published=true',[$slug]);
         if (!$c) throw new NotFoundHttpException('Formation introuvable.'); return new JsonResponse($c);
     }
+    #[Route('/internal/courses/{id}',methods:['GET'])]
+    public function internalCourse(Request $r,string $id): JsonResponse
+    {
+        if (!hash_equals($_ENV['INTERNAL_API_KEY'],$r->headers->get('X-Internal-Key',''))) throw new AccessDeniedHttpException('Clé interne invalide.');
+        $c=$this->db->one('SELECT id,title,published FROM courses WHERE id=?',[$id]);
+        if (!$c) throw new NotFoundHttpException('Formation introuvable.');return new JsonResponse($c);
+    }
     #[Route('/internal/courses/quote',methods:['POST'])]
     public function quote(Request $r): JsonResponse
     {
