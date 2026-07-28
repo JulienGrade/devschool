@@ -6,7 +6,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpKernel\Exception\{NotFoundHttpException,BadRequestHttpException,ConflictHttpException};
 final class LearningController
 {
-    public function __construct(private Database $db,private Auth $auth) {}
+    public function __construct(private Database $db,private Auth $auth,private \Symfony\Contracts\HttpClient\HttpClientInterface $http) {}
     #[Route('/api/learning/courses',methods:['GET'])]
     public function courses(Request $r): JsonResponse
     {
@@ -42,6 +42,10 @@ final class LearningController
     {
         $d=Input::json($r);$course=Input::text($d,'course_id',32,32);$position=$d['position']??null;
         if (!preg_match('/^[a-f0-9]{32}$/D',$course) || !is_int($position) || $position<1 || $position>1000) throw new BadRequestHttpException('Formation ou position invalide.');
+        try { $response=$this->http->request('GET',$_ENV['CATALOG_URL'].'/internal/courses/'.$course,['headers'=>['X-Internal-Key'=>$_ENV['INTERNAL_API_KEY']],'timeout'=>5]);$status=$response->getStatusCode(); }
+        catch (\Throwable) {throw new \Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException(5,'Catalogue indisponible.');}
+        if ($status===404) throw new BadRequestHttpException('Formation inexistante.');
+        if ($status!==200) throw new \Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException(5,'Catalogue indisponible.');
         return [$course,$position,Input::text($d,'title',2,180),Input::text($d,'content',10,50000)];
     }
     #[Route('/api/learning/admin/lessons',methods:['POST'])]
