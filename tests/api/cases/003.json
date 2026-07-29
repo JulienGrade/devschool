@@ -1,0 +1,19 @@
+{
+  "name": "Inscription : name espaces",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "name": " ",
+        "email": "{{new_email}}",
+        "password": "StrongPassword2026!"
+      },
+      "present": [
+        "error",
+        "requestId"
+      ]
+    }
+  ]
+}
