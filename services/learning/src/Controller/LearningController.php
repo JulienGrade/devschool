@@ -60,6 +60,9 @@ final class LearningController
     public function update(Request $r,string $id): JsonResponse
     {
         $this->auth->user($r,true);$f=$this->fields($r);
+        $existing=$this->db->one('SELECT course_id FROM lessons WHERE id=?',[$id]);
+        if (!$existing) throw new NotFoundHttpException('Leçon introuvable.');
+        if ($existing['course_id']!==$f[0]) throw new ConflictHttpException('Une leçon ne peut pas changer de formation.');
         try {$n=$this->db->run('UPDATE lessons SET course_id=?,position=?,title=?,content=? WHERE id=?',[...$f,$id]);}
         catch (\PDOException $e) {if ($e->getCode()==='23505') throw new ConflictHttpException('Position déjà utilisée.');throw $e;}
         if (!$n) throw new NotFoundHttpException('Leçon introuvable.');return new JsonResponse(['id'=>$id]);
