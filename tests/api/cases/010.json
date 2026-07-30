@@ -1,0 +1,19 @@
+{
+  "name": "Inscription : email mal formé",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "name": "Camille Test",
+        "email": "sans-arobase",
+        "password": "StrongPassword2026!"
+      },
+      "present": [
+        "error",
+        "requestId"
+      ]
+    }
+  ]
+}
