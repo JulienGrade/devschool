@@ -1,0 +1,18 @@
+{
+  "name": "Inscription : email absent",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "name": "Camille Test",
+        "password": "StrongPassword2026!"
+      },
+      "present": [
+        "error",
+        "requestId"
+      ]
+    }
+  ]
+}
