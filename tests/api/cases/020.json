@@ -1,0 +1,19 @@
+{
+  "name": "Inscription : password sans lettre",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "name": "Camille Test",
+        "email": "{{new_email}}",
+        "password": "123456789012"
+      },
+      "present": [
+        "error",
+        "requestId"
+      ]
+    }
+  ]
+}
