@@ -1,0 +1,13 @@
+{
+  "name": "Connexion : email invalide None",
+  "steps": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "password": "TestDevSchool2026!"
+      }
+    }
+  ]
+}
