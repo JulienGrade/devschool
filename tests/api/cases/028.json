@@ -1,0 +1,15 @@
+{
+  "name": "Inscription : nom de cent caractères accepté",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 201,
+      "json": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "email": "{{new_email}}",
+        "password": "StrongPassword2026!"
+      }
+    }
+  ]
+}
