@@ -1,0 +1,11 @@
+{
+  "name": "Inscription : JSON invalide",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "raw": "{bad"
+    }
+  ]
+}
