@@ -1,0 +1,14 @@
+{
+  "name": "Inscription : tableau refusé",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 400,
+      "json": [
+        1,
+        2
+      ]
+    }
+  ]
+}
