@@ -1,0 +1,22 @@
+{
+  "name": "Inscription : identifiant externe ignoré",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 201,
+      "json": {
+        "name": "Camille Test",
+        "email": "{{new_email}}",
+        "password": "StrongPassword2026!",
+        "id": "attacker"
+      },
+      "length": {
+        "user.id": [
+          32,
+          32
+        ]
+      }
+    }
+  ]
+}
