@@ -1,0 +1,30 @@
+{
+  "name": "Inscription : adresse normalisée en minuscules",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 201,
+      "json": {
+        "name": "Camille Test",
+        "email": "UPPER-{{new_email}}",
+        "password": "StrongPassword2026!"
+      },
+      "capture": {
+        "registered_email": "user.email"
+      }
+    },
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "json": {
+        "email": "upper-{{new_email}}",
+        "password": "StrongPassword2026!"
+      },
+      "present": [
+        "token"
+      ]
+    }
+  ]
+}
