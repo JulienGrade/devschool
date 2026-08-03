@@ -1,0 +1,23 @@
+{
+  "name": "Inscription : rôle admin ignoré",
+  "steps": [
+    {
+      "path": "/api/auth/register",
+      "method": "POST",
+      "status": 201,
+      "json": {
+        "name": "Camille Test",
+        "email": "{{new_email}}",
+        "password": "StrongPassword2026!",
+        "role": "admin"
+      },
+      "equals": {
+        "user.role": "student"
+      },
+      "absent": [
+        "user.password",
+        "user.password_hash"
+      ]
+    }
+  ]
+}
