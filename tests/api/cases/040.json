@@ -1,0 +1,14 @@
+{
+  "name": "Connexion : mot de passe erroné",
+  "steps": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "json": {
+        "email": "{{student_email}}",
+        "password": "WrongPassword2026!"
+      }
+    }
+  ]
+}
