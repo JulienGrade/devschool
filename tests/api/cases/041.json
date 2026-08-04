@@ -1,0 +1,14 @@
+{
+  "name": "Connexion : injection SQL traitée comme une valeur",
+  "steps": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "json": {
+        "email": "' OR 1=1 --",
+        "password": "Wrong2026!"
+      }
+    }
+  ]
+}
