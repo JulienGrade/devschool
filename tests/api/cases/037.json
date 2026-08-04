@@ -1,0 +1,14 @@
+{
+  "name": "Connexion : password invalide False",
+  "steps": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 400,
+      "json": {
+        "email": "{{student_email}}",
+        "password": false
+      }
+    }
+  ]
+}
