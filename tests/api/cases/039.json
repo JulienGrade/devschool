@@ -1,0 +1,14 @@
+{
+  "name": "Connexion : utilisateur inconnu",
+  "steps": [
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "json": {
+        "email": "{{new_email}}",
+        "password": "Unknown2026!"
+      }
+    }
+  ]
+}
