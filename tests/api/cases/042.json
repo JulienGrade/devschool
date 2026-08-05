@@ -1,0 +1,19 @@
+{
+  "name": "Session : profil propriétaire sans hash",
+  "steps": [
+    {
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 200,
+      "auth": "student",
+      "equals": {
+        "id": "{{student_id}}",
+        "role": "student"
+      },
+      "absent": [
+        "password_hash",
+        "token"
+      ]
+    }
+  ]
+}
