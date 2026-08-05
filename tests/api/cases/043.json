@@ -1,0 +1,10 @@
+{
+  "name": "Session : jeton manquant",
+  "steps": [
+    {
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 401
+    }
+  ]
+}
