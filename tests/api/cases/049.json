@@ -1,0 +1,10 @@
+{
+  "name": "Catalogue : slug inconnu",
+  "steps": [
+    {
+      "path": "/api/courses/inexistant-{{uuid}}",
+      "method": "GET",
+      "status": 404
+    }
+  ]
+}
