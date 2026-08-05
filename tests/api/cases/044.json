@@ -1,0 +1,13 @@
+{
+  "name": "Session : jeton malformé",
+  "steps": [
+    {
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 401,
+      "headers": {
+        "Authorization": "Bearer not-a-jwt"
+      }
+    }
+  ]
+}
