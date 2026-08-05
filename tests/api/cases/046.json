@@ -1,0 +1,13 @@
+{
+  "name": "Session : jeton signature invalide",
+  "steps": [
+    {
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 401,
+      "headers": {
+        "Authorization": "Bearer a.b.c"
+      }
+    }
+  ]
+}
