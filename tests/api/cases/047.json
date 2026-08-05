@@ -1,0 +1,19 @@
+{
+  "name": "Catalogue : collection publique bornée",
+  "steps": [
+    {
+      "path": "/api/courses",
+      "method": "GET",
+      "status": 200,
+      "length": {
+        "items": [
+          12,
+          12
+        ]
+      },
+      "equals": {
+        "pageSize": 12
+      }
+    }
+  ]
+}
