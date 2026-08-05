@@ -1,0 +1,15 @@
+{
+  "name": "Catalogue : détails publics",
+  "steps": [
+    {
+      "path": "/api/courses/symfony-api",
+      "method": "GET",
+      "status": 200,
+      "equals": {
+        "id": "{{course1}}",
+        "price_cents": 7900,
+        "published": true
+      }
+    }
+  ]
+}
