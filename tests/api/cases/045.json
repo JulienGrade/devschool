@@ -1,0 +1,13 @@
+{
+  "name": "Session : jeton algorithme none",
+  "steps": [
+    {
+      "path": "/api/auth/me",
+      "method": "GET",
+      "status": 401,
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJub25lIn0.eyJyb2xlIjoiYWRtaW4ifQ."
+      }
+    }
+  ]
+}
