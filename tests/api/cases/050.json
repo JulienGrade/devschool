@@ -1,0 +1,16 @@
+{
+  "name": "Catalogue : recherche insensible à la casse",
+  "steps": [
+    {
+      "path": "/api/courses?q=SYMFONY",
+      "method": "GET",
+      "status": 200,
+      "length": {
+        "items": [
+          2,
+          12
+        ]
+      }
+    }
+  ]
+}
