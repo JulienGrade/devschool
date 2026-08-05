@@ -1,0 +1,19 @@
+{
+  "name": "Catalogue : recherche vide de résultats",
+  "steps": [
+    {
+      "path": "/api/courses?q=introuvable-{{uuid}}",
+      "method": "GET",
+      "status": 200,
+      "equals": {
+        "total": 0
+      },
+      "length": {
+        "items": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
