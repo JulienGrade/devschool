@@ -1,0 +1,22 @@
+{
+  "name": "Catalogue : filtres combinés",
+  "steps": [
+    {
+      "path": "/api/courses?category=Symfony&level=Avanc%C3%A9",
+      "method": "GET",
+      "status": 200,
+      "every": {
+        "items": {
+          "category": "Symfony",
+          "level": "Avancé"
+        }
+      },
+      "length": {
+        "items": [
+          1,
+          12
+        ]
+      }
+    }
+  ]
+}
