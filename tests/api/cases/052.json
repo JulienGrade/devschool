@@ -1,0 +1,21 @@
+{
+  "name": "Catalogue : filtrage par catégorie",
+  "steps": [
+    {
+      "path": "/api/courses?category=DevOps",
+      "method": "GET",
+      "status": 200,
+      "every": {
+        "items": {
+          "category": "DevOps"
+        }
+      },
+      "length": {
+        "items": [
+          2,
+          12
+        ]
+      }
+    }
+  ]
+}
