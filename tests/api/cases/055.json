@@ -1,0 +1,13 @@
+{
+  "name": "Catalogue : pagination négative ramenée à un",
+  "steps": [
+    {
+      "path": "/api/courses?page=-1",
+      "method": "GET",
+      "status": 200,
+      "equals": {
+        "page": 1
+      }
+    }
+  ]
+}
