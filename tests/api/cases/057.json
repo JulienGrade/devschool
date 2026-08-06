@@ -1,0 +1,16 @@
+{
+  "name": "Catalogue : page sans résultat",
+  "steps": [
+    {
+      "path": "/api/courses?page=999",
+      "method": "GET",
+      "status": 200,
+      "length": {
+        "items": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
