@@ -1,0 +1,15 @@
+{
+  "name": "Gateway : route interne inaccessible",
+  "steps": [
+    {
+      "path": "/internal/courses/quote",
+      "method": "POST",
+      "status": 404,
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      }
+    }
+  ]
+}
