@@ -1,0 +1,16 @@
+{
+  "name": "Catalogue : injection dans la recherche inoffensive",
+  "steps": [
+    {
+      "path": "/api/courses?q=%27%20OR%201%3D1%20--",
+      "method": "GET",
+      "status": 200,
+      "length": {
+        "items": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
