@@ -1,0 +1,21 @@
+{
+  "name": "Catalogue : filtrage par niveau",
+  "steps": [
+    {
+      "path": "/api/courses?level=Avanc%C3%A9",
+      "method": "GET",
+      "status": 200,
+      "every": {
+        "items": {
+          "level": "Avancé"
+        }
+      },
+      "length": {
+        "items": [
+          1,
+          12
+        ]
+      }
+    }
+  ]
+}
