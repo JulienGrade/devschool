@@ -1,0 +1,16 @@
+{
+  "name": "Catalogue : catégorie inconnue sans résultat",
+  "steps": [
+    {
+      "path": "/api/courses?category=unknown",
+      "method": "GET",
+      "status": 200,
+      "length": {
+        "items": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
