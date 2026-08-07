@@ -1,0 +1,10 @@
+{
+  "name": "Gateway : route inconnue",
+  "steps": [
+    {
+      "path": "/api/not-a-resource",
+      "method": "GET",
+      "status": 404
+    }
+  ]
+}
