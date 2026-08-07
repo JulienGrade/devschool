@@ -1,0 +1,11 @@
+{
+  "name": "Administration : GET /api/admin/orders rôle étudiant",
+  "steps": [
+    {
+      "path": "/api/admin/orders",
+      "method": "GET",
+      "status": 403,
+      "auth": "student"
+    }
+  ]
+}
