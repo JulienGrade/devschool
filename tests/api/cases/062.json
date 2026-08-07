@@ -1,0 +1,11 @@
+{
+  "name": "Gateway : méthode interdite",
+  "steps": [
+    {
+      "path": "/api/courses/symfony-api",
+      "method": "POST",
+      "status": 405,
+      "json": {}
+    }
+  ]
+}
