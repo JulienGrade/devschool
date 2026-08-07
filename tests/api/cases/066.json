@@ -1,0 +1,12 @@
+{
+  "name": "Administration : POST /api/admin/courses rôle étudiant",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 403,
+      "auth": "student",
+      "json": {}
+    }
+  ]
+}
