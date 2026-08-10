@@ -1,0 +1,11 @@
+{
+  "name": "Administration : POST /api/learning/admin/lessons anonyme",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "POST",
+      "status": 401,
+      "json": {}
+    }
+  ]
+}
