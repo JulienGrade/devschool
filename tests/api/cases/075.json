@@ -1,0 +1,11 @@
+{
+  "name": "Administration : PUT /api/learning/admin/lessons/{{unknown}} anonyme",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons/{{unknown}}",
+      "method": "PUT",
+      "status": 401,
+      "json": {}
+    }
+  ]
+}
