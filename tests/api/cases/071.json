@@ -1,0 +1,10 @@
+{
+  "name": "Administration : GET /api/learning/admin/lessons anonyme",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "GET",
+      "status": 401
+    }
+  ]
+}
