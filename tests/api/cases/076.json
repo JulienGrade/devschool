@@ -1,0 +1,12 @@
+{
+  "name": "Administration : PUT /api/learning/admin/lessons/{{unknown}} rôle étudiant",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons/{{unknown}}",
+      "method": "PUT",
+      "status": 403,
+      "auth": "student",
+      "json": {}
+    }
+  ]
+}
