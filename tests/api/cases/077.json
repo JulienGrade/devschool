@@ -1,0 +1,17 @@
+{
+  "name": "Administration : lister aussi les brouillons",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "GET",
+      "status": 200,
+      "auth": "admin",
+      "length": {
+        "items": [
+          12,
+          10000
+        ]
+      }
+    }
+  ]
+}
