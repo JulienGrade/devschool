@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : refuser title hors contrat 2",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
