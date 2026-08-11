@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : refuser slug hors contrat 4",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "slug": "a--b",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
