@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : refuser level hors contrat 1",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Expert",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
