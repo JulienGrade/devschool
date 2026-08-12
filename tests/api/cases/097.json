@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : refuser price_cents hors contrat 4",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": "100",
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
