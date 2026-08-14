@@ -1,0 +1,11 @@
+{
+  "name": "Espace privé : POST /api/orders/{{unknown}}/pay exige une session",
+  "steps": [
+    {
+      "path": "/api/orders/{{unknown}}/pay",
+      "method": "POST",
+      "status": 401,
+      "json": {}
+    }
+  ]
+}
