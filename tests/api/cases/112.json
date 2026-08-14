@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : modification inexistante",
+  "steps": [
+    {
+      "path": "/api/admin/courses/{{unknown}}",
+      "method": "PUT",
+      "status": 404,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
