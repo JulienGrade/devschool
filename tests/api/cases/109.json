@@ -1,0 +1,21 @@
+{
+  "name": "Parcours : plafond de prix accepté",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 201,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1000000,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
