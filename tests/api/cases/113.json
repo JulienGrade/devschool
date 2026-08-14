@@ -1,0 +1,40 @@
+{
+  "name": "Parcours : conflit de slug sur modification",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 201,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      },
+      "capture": {
+        "created": "id"
+      }
+    },
+    {
+      "path": "/api/admin/courses/{{created}}",
+      "method": "PUT",
+      "status": 409,
+      "auth": "admin",
+      "json": {
+        "slug": "symfony-api",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      }
+    }
+  ]
+}
