@@ -1,0 +1,49 @@
+{
+  "name": "Parcours : publication et modification visibles",
+  "steps": [
+    {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 201,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 1200,
+        "duration_hours": 3,
+        "published": false
+      },
+      "capture": {
+        "created": "id"
+      }
+    },
+    {
+      "path": "/api/admin/courses/{{created}}",
+      "method": "PUT",
+      "status": 200,
+      "auth": "admin",
+      "json": {
+        "slug": "test-{{uuid}}",
+        "title": "Formation de test",
+        "summary": "Une présentation suffisamment longue pour le test.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 2500,
+        "duration_hours": 3,
+        "published": true
+      }
+    },
+    {
+      "path": "/api/courses/test-{{uuid}}",
+      "method": "GET",
+      "status": 200,
+      "equals": {
+        "price_cents": 2500,
+        "published": true
+      }
+    }
+  ]
+}
