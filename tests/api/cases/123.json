@@ -1,0 +1,17 @@
+{
+  "name": "Commande : refuser panier texte",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "courseIds": "x"
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      }
+    }
+  ]
+}
