@@ -1,0 +1,11 @@
+{
+  "name": "Espace privé : POST /api/learning/lessons/{{lesson1}}/complete exige une session",
+  "steps": [
+    {
+      "path": "/api/learning/lessons/{{lesson1}}/complete",
+      "method": "POST",
+      "status": 401,
+      "json": {}
+    }
+  ]
+}
