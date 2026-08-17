@@ -1,0 +1,19 @@
+{
+  "name": "Commande : refuser identifiant hors format",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      }
+    }
+  ]
+}
