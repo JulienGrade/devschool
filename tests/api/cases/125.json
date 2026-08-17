@@ -1,0 +1,19 @@
+{
+  "name": "Commande : refuser identifiant court",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "bad"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      }
+    }
+  ]
+}
