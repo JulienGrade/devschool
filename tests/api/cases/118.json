@@ -1,0 +1,10 @@
+{
+  "name": "Espace privé : GET /api/learning/courses exige une session",
+  "steps": [
+    {
+      "path": "/api/learning/courses",
+      "method": "GET",
+      "status": 401
+    }
+  ]
+}
