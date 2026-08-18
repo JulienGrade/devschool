@@ -1,0 +1,29 @@
+{
+  "name": "Commande : prix transmis ignoré",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ],
+        "total_cents": 1,
+        "price_cents": 1
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "equals": {
+        "total_cents": 7900,
+        "status": "pending"
+      },
+      "absent": [
+        "idempotency_key",
+        "request_hash"
+      ]
+    }
+  ]
+}
