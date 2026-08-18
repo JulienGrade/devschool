@@ -1,0 +1,19 @@
+{
+  "name": "Commande : refuser formation inexistante",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{unknown}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      }
+    }
+  ]
+}
