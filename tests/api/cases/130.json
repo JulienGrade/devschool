@@ -1,0 +1,19 @@
+{
+  "name": "Commande : clé absente",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": ""
+      }
+    }
+  ]
+}
