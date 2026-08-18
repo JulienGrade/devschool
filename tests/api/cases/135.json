@@ -1,0 +1,42 @@
+{
+  "name": "Commande : même clé même commande",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "capture": {
+        "order": "id"
+      }
+    },
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": [
+        200,
+        201
+      ],
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "equals": {
+        "id": "{{order}}"
+      }
+    }
+  ]
+}
