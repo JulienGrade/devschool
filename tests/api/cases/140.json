@@ -1,0 +1,11 @@
+{
+  "name": "Commande : commande inconnue",
+  "steps": [
+    {
+      "path": "/api/orders/{{unknown}}",
+      "method": "GET",
+      "status": 404,
+      "auth": "student"
+    }
+  ]
+}
