@@ -1,0 +1,16 @@
+{
+  "name": "Commandes : ne jamais lister celles du second client",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "GET",
+      "status": 200,
+      "auth": "student",
+      "every": {
+        "items": {
+          "user_id": "{{student_id}}"
+        }
+      }
+    }
+  ]
+}
