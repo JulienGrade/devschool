@@ -1,0 +1,19 @@
+{
+  "name": "Commande : refuser un parcours déjà acheté",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 409,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course2}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      }
+    }
+  ]
+}
