@@ -1,0 +1,14 @@
+{
+  "name": "Commande : paiement inconnu",
+  "steps": [
+    {
+      "path": "/api/orders/{{unknown}}/pay",
+      "method": "POST",
+      "status": 404,
+      "auth": "student",
+      "json": {
+        "outcome": "success"
+      }
+    }
+  ]
+}
