@@ -1,0 +1,58 @@
+{
+  "name": "Paiement : refus conservé et retentable",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course2}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "capture": {
+        "order": "id"
+      }
+    },
+    {
+      "path": "/api/orders/{{order}}/pay",
+      "method": "POST",
+      "status": 200,
+      "auth": "student",
+      "json": {
+        "outcome": "declined"
+      },
+      "equals": {
+        "status": "declined"
+      }
+    },
+    {
+      "path": "/api/orders/{{order}}/pay",
+      "method": "POST",
+      "status": 200,
+      "auth": "student",
+      "json": {
+        "outcome": "success"
+      },
+      "equals": {
+        "status": "paid"
+      }
+    },
+    {
+      "path": "/api/orders/{{order}}/pay",
+      "method": "POST",
+      "status": 200,
+      "auth": "student",
+      "json": {
+        "outcome": "success"
+      },
+      "equals": {
+        "status": "paid"
+      }
+    }
+  ]
+}
