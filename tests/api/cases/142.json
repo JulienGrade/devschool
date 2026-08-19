@@ -1,0 +1,31 @@
+{
+  "name": "Paiement : résultat inconnu refusé",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "capture": {
+        "order": "id"
+      }
+    },
+    {
+      "path": "/api/orders/{{order}}/pay",
+      "method": "POST",
+      "status": 400,
+      "auth": "student",
+      "json": {
+        "outcome": "unknown"
+      }
+    }
+  ]
+}
