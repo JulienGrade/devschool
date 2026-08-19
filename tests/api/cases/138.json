@@ -1,0 +1,28 @@
+{
+  "name": "Commande : accès interdit au second client",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course1}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "capture": {
+        "order": "id"
+      }
+    },
+    {
+      "path": "/api/orders/{{order}}",
+      "method": "GET",
+      "status": 404,
+      "auth": "other"
+    }
+  ]
+}
