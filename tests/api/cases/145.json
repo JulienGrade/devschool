@@ -1,0 +1,29 @@
+{
+  "name": "Commande : total de plusieurs formations",
+  "steps": [
+    {
+      "path": "/api/orders",
+      "method": "POST",
+      "status": 201,
+      "auth": "student",
+      "json": {
+        "courseIds": [
+          "{{course3}}",
+          "{{course4}}"
+        ]
+      },
+      "headers": {
+        "Idempotency-Key": "{{uuid}}"
+      },
+      "equals": {
+        "total_cents": 10800
+      },
+      "length": {
+        "items": [
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}
