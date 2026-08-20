@@ -1,0 +1,14 @@
+{
+  "name": "Apprentissage : progression refusée sans accès",
+  "steps": [
+    {
+      "path": "/api/learning/lessons/{{lesson1}}/complete",
+      "method": "POST",
+      "status": 404,
+      "auth": "other",
+      "json": {
+        "completed": true
+      }
+    }
+  ]
+}
