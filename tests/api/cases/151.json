@@ -1,0 +1,14 @@
+{
+  "name": "Apprentissage : progression non booléenne refusée",
+  "steps": [
+    {
+      "path": "/api/learning/lessons/{{lesson1}}/complete",
+      "method": "POST",
+      "status": 400,
+      "auth": "other",
+      "json": {
+        "completed": "true"
+      }
+    }
+  ]
+}
