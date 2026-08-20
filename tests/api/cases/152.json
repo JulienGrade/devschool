@@ -1,0 +1,17 @@
+{
+  "name": "Leçon : refuser course_id hors contrat 1",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "course_id": "bad",
+        "position": 50,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
