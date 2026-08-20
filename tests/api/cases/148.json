@@ -1,0 +1,17 @@
+{
+  "name": "Apprentissage : aucun cours sans événement consommé",
+  "steps": [
+    {
+      "path": "/api/learning/courses",
+      "method": "GET",
+      "status": 200,
+      "auth": "other",
+      "length": {
+        "items": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
