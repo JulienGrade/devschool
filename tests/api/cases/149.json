@@ -1,0 +1,11 @@
+{
+  "name": "Apprentissage : cours non acheté inaccessible",
+  "steps": [
+    {
+      "path": "/api/learning/courses/{{course1}}",
+      "method": "GET",
+      "status": 404,
+      "auth": "other"
+    }
+  ]
+}
