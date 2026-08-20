@@ -1,0 +1,17 @@
+{
+  "name": "Commandes : liste administrateur autorisée",
+  "steps": [
+    {
+      "path": "/api/admin/orders",
+      "method": "GET",
+      "status": 200,
+      "auth": "admin",
+      "length": {
+        "items": [
+          1,
+          200
+        ]
+      }
+    }
+  ]
+}
