@@ -1,0 +1,17 @@
+{
+  "name": "Leçon : refuser une formation inexistante",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "POST",
+      "status": 400,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{unknown}}",
+        "position": 50,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
