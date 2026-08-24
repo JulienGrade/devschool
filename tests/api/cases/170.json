@@ -1,0 +1,20 @@
+{
+  "name": "Leçon : consulter les contenus en administration",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons?courseId={{course1}}",
+      "method": "GET",
+      "status": 200,
+      "auth": "admin",
+      "present": [
+        "items.0.content"
+      ],
+      "length": {
+        "items": [
+          4,
+          100
+        ]
+      }
+    }
+  ]
+}
