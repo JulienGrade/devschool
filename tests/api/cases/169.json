@@ -1,0 +1,17 @@
+{
+  "name": "Leçon : modification inexistante",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons/{{unknown}}",
+      "method": "PUT",
+      "status": 404,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{course1}}",
+        "position": 50,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
