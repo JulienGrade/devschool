@@ -1,0 +1,17 @@
+{
+  "name": "Leçon : position unique dans le parcours",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "POST",
+      "status": 409,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{course1}}",
+        "position": 1,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
