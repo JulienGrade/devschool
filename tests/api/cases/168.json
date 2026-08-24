@@ -1,0 +1,17 @@
+{
+  "name": "Leçon : empêcher un déplacement de parcours",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons/{{lesson1}}",
+      "method": "PUT",
+      "status": 409,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{course2}}",
+        "position": 50,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
