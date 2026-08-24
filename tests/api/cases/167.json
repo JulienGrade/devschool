@@ -1,0 +1,32 @@
+{
+  "name": "Leçon : créer et modifier un contenu",
+  "steps": [
+    {
+      "path": "/api/learning/admin/lessons",
+      "method": "POST",
+      "status": 201,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{course1}}",
+        "position": 50,
+        "title": "Leçon de test",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      },
+      "capture": {
+        "lesson": "id"
+      }
+    },
+    {
+      "path": "/api/learning/admin/lessons/{{lesson}}",
+      "method": "PUT",
+      "status": 200,
+      "auth": "admin",
+      "json": {
+        "course_id": "{{course1}}",
+        "position": 50,
+        "title": "Leçon modifiée",
+        "content": "Un contenu de démonstration suffisamment détaillé."
+      }
+    }
+  ]
+}
