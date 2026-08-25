@@ -1,0 +1,9 @@
+# Sécurité et limites
+
+Les sessions utilisent un JWT HS256 d’une heure, vérifié par chaque API : signature, algorithme, expiration, émetteur, audience et rôle. Le partage d’un secret HMAC simplifie le développement local : la compromission d’un service permettrait de signer des jetons. Une séparation à clés asymétriques et une rotation des clés seraient préférables en production. L’expiration impose une nouvelle connexion ; pas de refresh token ni de liste de révocation.
+
+Le BFF utilise un cookie HttpOnly SameSite=Lax distinct pour chaque front. `COOKIE_SECURE=false` sert le HTTP local ; activer Secure sous HTTPS. Les cookies ne sont pas isolés par port : les noms distincts évitent les collisions, mais les deux applications localhost appartiennent au même périmètre de confiance. Les requêtes modifiant les données doivent porter l’origine configurée. L’API directe utilise uniquement des Bearer tokens et n’active pas de CORS public.
+
+Les API contrôlent le propriétaire à chaque accès personnel, jamais un identifiant provenant d’un en-tête de confiance. PDO utilise des paramètres SQL. Les secrets fournis dans `.env.example` sont publics et réservés à cette démonstration ; `.env` est ignoré par Git. Les bases n’exposent pas de port sur la machine. Nginx limite le corps à 1 Mio et la fréquence à 20 requêtes/s par adresse (rafale 80). Cette limite est globale : elle ne remplace pas une politique anti-bruteforce par compte.
+
+Le projet ne gère ni paiement réel, TVA/facturation, remboursements, vérification e-mail, réinitialisation de mot de passe, 2FA, stockage vidéo ni conformité e-commerce complète. L’API PHP utilise le serveur intégré pour le développement local. Avant production : PHP-FPM, TLS, gestionnaire de secrets, sauvegardes testées, supervision, contrôle des journaux, mises à jour régulières, durcissement réseau et revue métier/juridique adaptée.
