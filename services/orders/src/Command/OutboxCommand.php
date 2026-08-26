@@ -29,6 +29,7 @@ final class OutboxCommand extends Command
                 $backoff=1;
                 if (!$published) {if ($input->getOption('once')) {$connection->close();return Command::SUCCESS;} usleep(500000);$connection->checkHeartBeat();}
             } catch (\Throwable $e) {
+                $this->db->reset();
                 $output->writeln('Outbox retry: '.$e->getMessage());
                 try {$connection?->close();} catch (\Throwable) {} $connection=null;
                 if ($input->getOption('once')) return Command::FAILURE;

@@ -5,3 +5,7 @@
 **/var
 .env
 *.zip
+**/.env
+**/.env.local
+**/test-results
+*.dump

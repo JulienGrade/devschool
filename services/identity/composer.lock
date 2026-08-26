@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f00cf41fa7fd8746843d122e07ee4f0",
+    "content-hash": "383e6c54f80f765562c32e68e7bbbf58",
     "packages": [
         {
             "name": "devschool/platform",
@@ -12,12 +12,12 @@
             "dist": {
                 "type": "path",
                 "url": "../../packages/platform",
-                "reference": "b22df0280408709cddc3df44cfca5b357db4ef8a"
+                "reference": "bc363da1798d040c9d453d7e288385aa0c796d57"
             },
             "require": {
                 "ext-pdo": "*",
                 "firebase/php-jwt": "^7.0",
-                "php": "^8.2",
+                "php": "^8.4",
                 "php-amqplib/php-amqplib": "^3.7",
                 "symfony/console": "7.4.*",
                 "symfony/dotenv": "7.4.*",
@@ -3298,10 +3298,13 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.2",
+        "php": "^8.4",
         "ext-pdo_pgsql": "*",
         "ext-mbstring": "*"
     },
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.4.28"
+    },
     "plugin-api-version": "2.11.0"
 }

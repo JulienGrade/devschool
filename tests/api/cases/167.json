@@ -2,12 +2,31 @@
   "name": "Leçon : créer et modifier un contenu",
   "steps": [
     {
+      "path": "/api/admin/courses",
+      "method": "POST",
+      "status": 201,
+      "auth": "admin",
+      "json": {
+        "slug": "lesson-test-{{uuid}}",
+        "title": "Test leçons isolées",
+        "summary": "Formation temporaire pour vérifier les leçons sans collision de position.",
+        "category": "Symfony",
+        "level": "Débutant",
+        "price_cents": 0,
+        "duration_hours": 1,
+        "published": false
+      },
+      "capture": {
+        "sandbox_course": "id"
+      }
+    },
+    {
       "path": "/api/learning/admin/lessons",
       "method": "POST",
       "status": 201,
       "auth": "admin",
       "json": {
-        "course_id": "{{course1}}",
+        "course_id": "{{sandbox_course}}",
         "position": 50,
         "title": "Leçon de test",
         "content": "Un contenu de démonstration suffisamment détaillé."
@@ -22,7 +41,7 @@
       "status": 200,
       "auth": "admin",
       "json": {
-        "course_id": "{{course1}}",
+        "course_id": "{{sandbox_course}}",
         "position": 50,
         "title": "Leçon modifiée",
         "content": "Un contenu de démonstration suffisamment détaillé."
