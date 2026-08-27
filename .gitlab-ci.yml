@@ -1,0 +1,23 @@
+stages: [verify]
+variables:
+  COMPOSE_PROJECT_NAME: "devschool-ci-$CI_PIPELINE_ID"
+local-acceptance:
+  stage: verify
+  tags: [devschool-local]
+  resource_group: devschool-local-ports
+  script:
+    - bash scripts/start.sh
+    - python3 tests/api/run.py
+    - python3 tests/messaging/run.py
+    - npm ci --prefix tests/browser
+    - npm exec --prefix tests/browser -- playwright install chromium
+    - npm test --prefix tests/browser
+  after_script:
+    - docker compose logs --no-color > compose-ci.log
+    - docker compose down -v
+  artifacts:
+    when: always
+    paths:
+      - compose-ci.log
+      - tests/browser/test-results/
+    expire_in: 7 days
