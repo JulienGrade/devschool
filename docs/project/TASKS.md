@@ -1,0 +1,304 @@
+# Tâches versionnées
+
+Chaque ligne correspond à un commit. Historique reconstitué ; tâches de code, contenu, design, tests et exploitation.
+
+- [x] DS-001 docs: cadrer le produit et les sprints
+- [x] DS-002 infra: isoler les bases et configurer la gateway Docker
+- [x] DS-003 feat: ajouter le socle Symfony et les migrations versionnées
+- [x] DS-004 feat: inscrire les clients et délivrer les sessions JWT
+- [x] DS-005 feat: proposer un catalogue filtrable et administrable
+- [x] DS-006 feat: commander et simuler le paiement de manière idempotente
+- [x] DS-007 feat: transmettre les commandes payées via une outbox RabbitMQ
+- [x] DS-008 feat: consulter les leçons et suivre sa progression
+- [x] DS-009 feat: ouvrir les accès avec un consommateur idempotent et une DLQ
+- [x] DS-010 feat: préparer les fronts Comfortaa et verrouiller les dépendances
+- [x] DS-011 feat: protéger les sessions par cookies HttpOnly et contrôler les origines
+- [x] DS-012 feat: typer les contrats de formation et les montants en euros
+- [x] DS-013 feat: présenter les erreurs des API dans les interfaces
+- [x] DS-014 feat: partager la session et permettre la déconnexion
+- [x] DS-015 feat: conserver le panier local et éviter les formations en double
+- [x] DS-016 feat: naviguer entre la boutique et les espaces personnels
+- [x] DS-017 feat: réunir la navigation et les espaces dans la boutique
+- [x] DS-018 feat: se connecter depuis les deux applications Next.js
+- [x] DS-019 feat: créer son compte depuis la boutique
+- [x] DS-020 feat: donner à la boutique une identité visuelle d’atelier
+- [x] DS-021 feat: présenter les parcours de formation avec leurs prix et niveaux
+- [x] DS-022 feat: rechercher et filtrer les formations avec pagination
+- [x] DS-023 feat: découvrir une formation et l’ajouter au panier
+- [x] DS-024 feat: retirer des formations et confirmer un panier sans double commande
+- [x] DS-025 feat: simuler un paiement accepté ou refusé depuis une commande
+- [x] DS-026 feat: retrouver ses commandes et reprendre un paiement en attente
+- [x] DS-027 feat: retrouver ses accès et visualiser la progression par formation
+- [x] DS-028 feat: lire les leçons et enregistrer les étapes terminées
+- [x] DS-029 feat: réserver les coulisses aux comptes administrateurs
+- [x] DS-030 feat: suivre le catalogue et les ventes simulées depuis un tableau de bord
+- [x] DS-031 feat: créer, modifier et dépublier les parcours dans l’administration
+- [x] DS-032 feat: rédiger et ordonner les leçons depuis l’administration
+- [x] DS-033 feat: consulter les commandes et filtrer leurs états en administration
+- [x] DS-034 refactor: organiser les styles par intention visuelle
+- [x] DS-035 style: affirmer la signature Comfortaa et la palette de marque
+- [x] DS-036 style: composer une entrée asymétrique et un titre à forte personnalité
+- [x] DS-037 style: dessiner l’établi de code et ses annotations de marque
+- [x] DS-038 style: rythmer la page avec une bande éditoriale et des repères de parcours
+- [x] DS-039 style: distinguer les cartes de parcours par des aplats et repères graphiques
+- [x] DS-040 style: soigner les formulaires et les états de panier sans bordures visibles
+- [x] DS-041 style: rendre la lecture des leçons confortable et la progression lisible
+- [x] DS-042 style: adapter la charte aux tableaux et indicateurs de l’équipe
+- [x] DS-043 style: ajuster les compositions du mobile aux grands écrans
+- [x] DS-044 style: assurer les repères de focus et la lisibilité des contrôles
+- [x] DS-045 style: respecter les préférences de réduction des animations
+- [x] DS-046 feat: initialiser les données de démonstration sans écraser les modifications
+- [x] DS-047 feat: fournir le compte de démonstration Julien · Équipe DevSchool
+- [x] DS-048 feat: fournir le compte de démonstration Alice Martin
+- [x] DS-049 feat: fournir le compte de démonstration Bob Laurent
+- [x] DS-050 feat: ajouter le parcours de démonstration Construire une API Symfony
+- [x] DS-051 feat: préparer l’étape 1 du parcours symfony-api
+- [x] DS-052 feat: préparer l’étape 2 du parcours symfony-api
+- [x] DS-053 feat: préparer l’étape 3 du parcours symfony-api
+- [x] DS-054 feat: préparer l’étape 4 du parcours symfony-api
+- [x] DS-055 feat: ajouter le parcours de démonstration Des idées aux interfaces avec Next.js
+- [x] DS-056 feat: préparer l’étape 1 du parcours nextjs-app-router
+- [x] DS-057 feat: préparer l’étape 2 du parcours nextjs-app-router
+- [x] DS-058 feat: préparer l’étape 3 du parcours nextjs-app-router
+- [x] DS-059 feat: préparer l’étape 4 du parcours nextjs-app-router
+- [x] DS-060 feat: ajouter le parcours de démonstration SQL : faire parler vos données
+- [x] DS-061 feat: préparer l’étape 1 du parcours postgresql-pratique
+- [x] DS-062 feat: préparer l’étape 2 du parcours postgresql-pratique
+- [x] DS-063 feat: préparer l’étape 3 du parcours postgresql-pratique
+- [x] DS-064 feat: préparer l’étape 4 du parcours postgresql-pratique
+- [x] DS-065 feat: ajouter le parcours de démonstration Docker : un environnement qui tient la route
+- [x] DS-066 feat: préparer l’étape 1 du parcours docker-dev
+- [x] DS-067 feat: préparer l’étape 2 du parcours docker-dev
+- [x] DS-068 feat: préparer l’étape 3 du parcours docker-dev
+- [x] DS-069 feat: préparer l’étape 4 du parcours docker-dev
+- [x] DS-070 feat: ajouter le parcours de démonstration TypeScript, les bons réflexes
+- [x] DS-071 feat: préparer l’étape 1 du parcours typescript-solide
+- [x] DS-072 feat: préparer l’étape 2 du parcours typescript-solide
+- [x] DS-073 feat: préparer l’étape 3 du parcours typescript-solide
+- [x] DS-074 feat: préparer l’étape 4 du parcours typescript-solide
+- [x] DS-075 feat: ajouter le parcours de démonstration Microservices : les événements en pratique
+- [x] DS-076 feat: préparer l’étape 1 du parcours microservices-events
+- [x] DS-077 feat: préparer l’étape 2 du parcours microservices-events
+- [x] DS-078 feat: préparer l’étape 3 du parcours microservices-events
+- [x] DS-079 feat: préparer l’étape 4 du parcours microservices-events
+- [x] DS-080 feat: ajouter le parcours de démonstration Protéger une API Symfony
+- [x] DS-081 feat: préparer l’étape 1 du parcours symfony-security
+- [x] DS-082 feat: préparer l’étape 2 du parcours symfony-security
+- [x] DS-083 feat: préparer l’étape 3 du parcours symfony-security
+- [x] DS-084 feat: préparer l’étape 4 du parcours symfony-security
+- [x] DS-085 feat: ajouter le parcours de démonstration React : des interfaces pour tout le monde
+- [x] DS-086 feat: préparer l’étape 1 du parcours react-accessible
+- [x] DS-087 feat: préparer l’étape 2 du parcours react-accessible
+- [x] DS-088 feat: préparer l’étape 3 du parcours react-accessible
+- [x] DS-089 feat: préparer l’étape 4 du parcours react-accessible
+- [x] DS-090 feat: ajouter le parcours de démonstration PostgreSQL : lire un plan et choisir un index
+- [x] DS-091 feat: préparer l’étape 1 du parcours postgresql-index
+- [x] DS-092 feat: préparer l’étape 2 du parcours postgresql-index
+- [x] DS-093 feat: préparer l’étape 3 du parcours postgresql-index
+- [x] DS-094 feat: préparer l’étape 4 du parcours postgresql-index
+- [x] DS-095 feat: ajouter le parcours de démonstration Construire sa première pipeline CI
+- [x] DS-096 feat: préparer l’étape 1 du parcours ci-pipeline
+- [x] DS-097 feat: préparer l’étape 2 du parcours ci-pipeline
+- [x] DS-098 feat: préparer l’étape 3 du parcours ci-pipeline
+- [x] DS-099 feat: préparer l’étape 4 du parcours ci-pipeline
+- [x] DS-100 feat: ajouter le parcours de démonstration Asynchrone JavaScript, sans détour
+- [x] DS-101 feat: préparer l’étape 1 du parcours javascript-async
+- [x] DS-102 feat: préparer l’étape 2 du parcours javascript-async
+- [x] DS-103 feat: préparer l’étape 3 du parcours javascript-async
+- [x] DS-104 feat: préparer l’étape 4 du parcours javascript-async
+- [x] DS-105 feat: ajouter le parcours de démonstration Des contrats pour des services autonomes
+- [x] DS-106 feat: préparer l’étape 1 du parcours architecture-contracts
+- [x] DS-107 feat: préparer l’étape 2 du parcours architecture-contracts
+- [x] DS-108 feat: préparer l’étape 3 du parcours architecture-contracts
+- [x] DS-109 feat: préparer l’étape 4 du parcours architecture-contracts
+- [x] DS-110 fix: conserver les événements refusés ou non routés par le broker
+- [x] DS-111 fix: activer explicitement les appels HTTP internes des services
+- [x] DS-112 feat: vérifier une référence de formation entre services sans partager les bases
+- [x] DS-113 feat: refuser les leçons associées à une formation inexistante
+- [x] DS-114 feat: garder les leçons dans leur parcours pour préserver les progressions
+- [x] DS-115 test: exécuter des critères d’acceptation HTTP contre la stack locale
+- [x] DS-116 test: inscription : name absent
+- [x] DS-117 test: inscription : name vide
+- [x] DS-118 test: inscription : name espaces
+- [x] DS-119 test: inscription : name trop court
+- [x] DS-120 test: inscription : name trop long
+- [x] DS-121 test: inscription : name numérique
+- [x] DS-122 test: inscription : name tableau
+- [x] DS-123 test: inscription : email absent
+- [x] DS-124 test: inscription : email vide
+- [x] DS-125 test: inscription : email mal formé
+- [x] DS-126 test: inscription : email domaine absent
+- [x] DS-127 test: inscription : email trop long
+- [x] DS-128 test: inscription : email booléen
+- [x] DS-129 test: inscription : email tableau
+- [x] DS-130 test: inscription : password absent
+- [x] DS-131 test: inscription : password vide
+- [x] DS-132 test: inscription : password onze caractères
+- [x] DS-133 test: inscription : password trop long
+- [x] DS-134 test: inscription : password sans chiffre
+- [x] DS-135 test: inscription : password sans lettre
+- [x] DS-136 test: inscription : password numérique
+- [x] DS-137 test: inscription : password tableau
+- [x] DS-138 test: inscription : rôle admin ignoré
+- [x] DS-139 test: inscription : identifiant externe ignoré
+- [x] DS-140 test: inscription : adresse normalisée en minuscules
+- [x] DS-141 test: inscription : adresse déjà utilisée
+- [x] DS-142 test: inscription : mot de passe de douze caractères accepté
+- [x] DS-143 test: inscription : nom de cent caractères accepté
+- [x] DS-144 test: inscription : JSON invalide
+- [x] DS-145 test: inscription : tableau refusé
+- [x] DS-146 test: connexion : email invalide None
+- [x] DS-147 test: connexion : email invalide ''
+- [x] DS-148 test: connexion : email invalide 123
+- [x] DS-149 test: connexion : email invalide []
+- [x] DS-150 test: connexion : password invalide None
+- [x] DS-151 test: connexion : password invalide ''
+- [x] DS-152 test: connexion : password invalide False
+- [x] DS-153 test: connexion : password invalide []
+- [x] DS-154 test: connexion : utilisateur inconnu
+- [x] DS-155 test: connexion : mot de passe erroné
+- [x] DS-156 test: connexion : injection SQL traitée comme une valeur
+- [x] DS-157 test: session : profil propriétaire sans hash
+- [x] DS-158 test: session : jeton manquant
+- [x] DS-159 test: session : jeton malformé
+- [x] DS-160 test: session : jeton algorithme none
+- [x] DS-161 test: session : jeton signature invalide
+- [x] DS-162 test: catalogue : collection publique bornée
+- [x] DS-163 test: catalogue : détails publics
+- [x] DS-164 test: catalogue : slug inconnu
+- [x] DS-165 test: catalogue : recherche insensible à la casse
+- [x] DS-166 test: catalogue : recherche vide de résultats
+- [x] DS-167 test: catalogue : filtrage par catégorie
+- [x] DS-168 test: catalogue : filtrage par niveau
+- [x] DS-169 test: catalogue : filtres combinés
+- [x] DS-170 test: catalogue : pagination négative ramenée à un
+- [x] DS-171 test: catalogue : page excessive bornée
+- [x] DS-172 test: catalogue : page sans résultat
+- [x] DS-173 test: catalogue : catégorie inconnue sans résultat
+- [x] DS-174 test: catalogue : injection dans la recherche inoffensive
+- [x] DS-175 test: gateway : route interne inaccessible
+- [x] DS-176 test: gateway : route inconnue
+- [x] DS-177 test: gateway : méthode interdite
+- [x] DS-178 test: administration : GET /api/admin/courses anonyme
+- [x] DS-179 test: administration : GET /api/admin/courses rôle étudiant
+- [x] DS-180 test: administration : POST /api/admin/courses anonyme
+- [x] DS-181 test: administration : POST /api/admin/courses rôle étudiant
+- [x] DS-182 test: administration : PUT /api/admin/courses/{{unknown}} anonyme
+- [x] DS-183 test: administration : PUT /api/admin/courses/{{unknown}} rôle étudiant
+- [x] DS-184 test: administration : GET /api/admin/orders anonyme
+- [x] DS-185 test: administration : GET /api/admin/orders rôle étudiant
+- [x] DS-186 test: administration : GET /api/learning/admin/lessons anonyme
+- [x] DS-187 test: administration : GET /api/learning/admin/lessons rôle étudiant
+- [x] DS-188 test: administration : POST /api/learning/admin/lessons anonyme
+- [x] DS-189 test: administration : POST /api/learning/admin/lessons rôle étudiant
+- [x] DS-190 test: administration : PUT /api/learning/admin/lessons/{{unknown}} anonyme
+- [x] DS-191 test: administration : PUT /api/learning/admin/lessons/{{unknown}} rôle étudiant
+- [x] DS-192 test: administration : lister aussi les brouillons
+- [x] DS-193 test: parcours : refuser slug hors contrat 1
+- [x] DS-194 test: parcours : refuser slug hors contrat 2
+- [x] DS-195 test: parcours : refuser slug hors contrat 3
+- [x] DS-196 test: parcours : refuser slug hors contrat 4
+- [x] DS-197 test: parcours : refuser slug hors contrat 5
+- [x] DS-198 test: parcours : refuser slug hors contrat 6
+- [x] DS-199 test: parcours : refuser title hors contrat 1
+- [x] DS-200 test: parcours : refuser title hors contrat 2
+- [x] DS-201 test: parcours : refuser title hors contrat 3
+- [x] DS-202 test: parcours : refuser summary hors contrat 1
+- [x] DS-203 test: parcours : refuser summary hors contrat 2
+- [x] DS-204 test: parcours : refuser summary hors contrat 3
+- [x] DS-205 test: parcours : refuser category hors contrat 1
+- [x] DS-206 test: parcours : refuser category hors contrat 2
+- [x] DS-207 test: parcours : refuser level hors contrat 1
+- [x] DS-208 test: parcours : refuser level hors contrat 2
+- [x] DS-209 test: parcours : refuser price_cents hors contrat 1
+- [x] DS-210 test: parcours : refuser price_cents hors contrat 2
+- [x] DS-211 test: parcours : refuser price_cents hors contrat 3
+- [x] DS-212 test: parcours : refuser price_cents hors contrat 4
+- [x] DS-213 test: parcours : refuser price_cents hors contrat 5
+- [x] DS-214 test: parcours : refuser duration_hours hors contrat 1
+- [x] DS-215 test: parcours : refuser duration_hours hors contrat 2
+- [x] DS-216 test: parcours : refuser duration_hours hors contrat 3
+- [x] DS-217 test: parcours : refuser duration_hours hors contrat 4
+- [x] DS-218 test: parcours : refuser duration_hours hors contrat 5
+- [x] DS-219 test: parcours : refuser published hors contrat 1
+- [x] DS-220 test: parcours : refuser published hors contrat 2
+- [x] DS-221 test: parcours : refuser published hors contrat 3
+- [x] DS-222 test: parcours : création et lecture du brouillon
+- [x] DS-223 test: parcours : création gratuite
+- [x] DS-224 test: parcours : plafond de prix accepté
+- [x] DS-225 test: parcours : slug unique
+- [x] DS-226 test: parcours : publication et modification visibles
+- [x] DS-227 test: parcours : modification inexistante
+- [x] DS-228 test: parcours : conflit de slug sur modification
+- [x] DS-229 test: espace privé : GET /api/orders exige une session
+- [x] DS-230 test: espace privé : POST /api/orders exige une session
+- [x] DS-231 test: espace privé : GET /api/orders/{{unknown}} exige une session
+- [x] DS-232 test: espace privé : POST /api/orders/{{unknown}}/pay exige une session
+- [x] DS-233 test: espace privé : GET /api/learning/courses exige une session
+- [x] DS-234 test: espace privé : GET /api/learning/courses/{{course1}} exige une session
+- [x] DS-235 test: espace privé : POST /api/learning/lessons/{{lesson1}}/complete exige une session
+- [x] DS-236 test: commande : refuser panier absent
+- [x] DS-237 test: commande : refuser panier vide
+- [x] DS-238 test: commande : refuser panier texte
+- [x] DS-239 test: commande : refuser identifiant numérique
+- [x] DS-240 test: commande : refuser identifiant court
+- [x] DS-241 test: commande : refuser identifiant hors format
+- [x] DS-242 test: commande : refuser doublon
+- [x] DS-243 test: commande : refuser plus de vingt formations
+- [x] DS-244 test: commande : refuser formation inexistante
+- [x] DS-245 test: commande : clé absente
+- [x] DS-246 test: commande : clé courte
+- [x] DS-247 test: commande : clé trop longue
+- [x] DS-248 test: commande : clé non conforme
+- [x] DS-249 test: commande : prix transmis ignoré
+- [x] DS-250 test: commande : même clé même commande
+- [x] DS-251 test: commande : réutilisation de clé pour un autre panier
+- [x] DS-252 test: commande : clé indépendante entre utilisateurs
+- [x] DS-253 test: commande : accès interdit au second client
+- [x] DS-254 test: commande : paiement interdit au second client
+- [x] DS-255 test: commande : commande inconnue
+- [x] DS-256 test: commande : paiement inconnu
+- [x] DS-257 test: paiement : résultat inconnu refusé
+- [x] DS-258 test: paiement : refus conservé et retentable
+- [x] DS-259 test: commande : refuser un parcours déjà acheté
+- [x] DS-260 test: commande : total de plusieurs formations
+- [x] DS-261 test: commandes : ne jamais lister celles du second client
+- [x] DS-262 test: commandes : liste administrateur autorisée
+- [x] DS-263 test: apprentissage : aucun cours sans événement consommé
+- [x] DS-264 test: apprentissage : cours non acheté inaccessible
+- [x] DS-265 test: apprentissage : progression refusée sans accès
+- [x] DS-266 test: apprentissage : progression non booléenne refusée
+- [x] DS-267 test: leçon : refuser course_id hors contrat 1
+- [x] DS-268 test: leçon : refuser course_id hors contrat 2
+- [x] DS-269 test: leçon : refuser position hors contrat 1
+- [x] DS-270 test: leçon : refuser position hors contrat 2
+- [x] DS-271 test: leçon : refuser position hors contrat 3
+- [x] DS-272 test: leçon : refuser position hors contrat 4
+- [x] DS-273 test: leçon : refuser position hors contrat 5
+- [x] DS-274 test: leçon : refuser title hors contrat 1
+- [x] DS-275 test: leçon : refuser title hors contrat 2
+- [x] DS-276 test: leçon : refuser title hors contrat 3
+- [x] DS-277 test: leçon : refuser content hors contrat 1
+- [x] DS-278 test: leçon : refuser content hors contrat 2
+- [x] DS-279 test: leçon : refuser content hors contrat 3
+- [x] DS-280 test: leçon : refuser une formation inexistante
+- [x] DS-281 test: leçon : position unique dans le parcours
+- [x] DS-282 test: leçon : créer et modifier un contenu
+- [x] DS-283 test: leçon : empêcher un déplacement de parcours
+- [x] DS-284 test: leçon : modification inexistante
+- [x] DS-285 test: leçon : consulter les contenus en administration
+- [x] DS-286 ops: démarrer et initialiser la stack sur macOS et Windows
+- [x] DS-287 ops: documenter les arrêts, sauvegardes et reprises après incident
+- [x] DS-288 docs: préciser les contrats API et les limites de sécurité du projet local
+- [x] DS-289 ops: rejouer les événements d’une commande avec leur identifiant original
+- [x] DS-290 test: vérifier livraison différée, rejeu, progression et messages invalides
+- [x] DS-291 test: couvrir l’achat et l’apprentissage dans un navigateur desktop et mobile
+- [x] DS-292 fix: aligner les runtimes, préserver les reprises SQL et isoler les tests relançables
+- [x] DS-293 ci: fournir une recette de validation pour un runner local
+- [x] DS-294 docs: guider le démarrage et expliquer les décisions d’architecture
+- [x] DS-295 feat: soigner les états d’erreur et le parcours au clavier
+- [x] DS-296 fix: supprimer le débordement mobile et dessiner des flèches indépendantes des polices
+- [x] DS-297 docs: consigner les tâches et les revues de sprint
+- [x] DS-298 docs: consigner la validation et les aperçus des interfaces
+- [x] DS-299 chore: préparer le contrôle de l’historique Git
+- [x] DS-300 release: livrer DevSchool local avec 300 tâches versionnées

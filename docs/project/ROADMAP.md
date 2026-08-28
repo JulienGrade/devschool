@@ -1,12 +1,4 @@
 # Roadmap
-| Période | Objectif |
-|---|---|
-| 1–14 juin | Cadrage, conteneurs, socle technique |
-| 15–28 juin | Identité et catalogue |
-| 29 juin–12 juillet | Commandes, paiement simulé, apprentissage |
-| 13–26 juillet | Événements et premières interfaces |
-| 27 juillet–9 août | Achat et espace apprenant |
-| 10–23 août | Administration et validation |
-| 24–31 août | Documentation et livraison |
+Les sept sprints et leurs critères de revue sont décrits dans [BACKLOG.md](BACKLOG.md). Les tâches versionnées sont listées dans [TASKS.md](TASKS.md).
 
-Le CSV final fournit le détail des tickets et de leurs critères d’acceptation. Le préfixe DS est une convention locale inspirée de Jira.
+Le périmètre de la livraison est la démonstration locale complète : boutique, administration, achat simulé, ouverture des accès et progression. L’historique est reconstitué de juin à août 2026, sans création d’un projet Jira ou d’un dépôt distant.
