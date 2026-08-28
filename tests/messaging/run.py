@@ -46,7 +46,7 @@ def main():
         service('orders',['bin/console','app:outbox:replay',oid]);service('orders',['bin/console','app:outbox','--once']);service('learning',['bin/console','app:consume','--once'])
         status,d=api.call('GET','/api/learning/courses',token=token);assert len(d['items'])==1 and int(d['items'][0]['completed_count'])==1,d
         print('PASS duplicate event neither duplicates access nor resets progress',flush=True)
-        code="""$c=DevSchool\Platform\Broker::connect();$ch=$c->channel();DevSchool\Platform\Broker::topology($ch);[$q,$n,$cons]=$ch->queue_declare('learning.dead',true);echo $n;$ch->close();$c->close();"""
+        code=r"""$c=DevSchool\Platform\Broker::connect();$ch=$c->channel();DevSchool\Platform\Broker::topology($ch);[$q,$n,$cons]=$ch->queue_declare('learning.dead',true);echo $n;$ch->close();$c->close();"""
         before=int(php(code).strip())
         php("$c=DevSchool\\Platform\\Broker::connect();$ch=$c->channel();DevSchool\\Platform\\Broker::topology($ch);$ch->basic_publish(new PhpAmqpLib\\Message\\AMQPMessage('{not-json', ['delivery_mode'=>2]),'devschool.events','order.paid');$ch->close();$c->close();")
         service('learning',['bin/console','app:consume','--once']);after=int(php(code).strip());assert after==before+1,(before,after)
