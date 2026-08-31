@@ -14,8 +14,10 @@ Vérifications effectuées lors de la création effective du livrable le 2 déce
 | Boutique mobile | Contrôlée à 390 × 844, sans débordement horizontal |
 | Boutique desktop / administration | Contrôlées à 1440 × 1000 ; captures dans previews |
 | Cookie HttpOnly / rejet d’origine étrangère | Vérifiés dans le navigateur |
-| Syntaxe PHP | 31 fichiers applicatifs vérifiés avant formatage final ; contrôle final étendu aux fichiers de configuration |
+| Syntaxe PHP | 32 fichiers PHP vérifiés, configuration de formatage comprise |
 | Syntaxe Python et données JSON | Valides |
+| Formatage TypeScript / TSX / CSS | Prettier valide |
+| Conventions PHP | PHP CS Fixer, règles Symfony non risquées |
 | Scripts Bash | `bash -n` réussi |
 | Configuration Compose | `compose config -q` réussi avec Compose 2.26.1 |
 | Composer | Résolution des quatre services réussie ; aucune alerte rapportée lors de la résolution |

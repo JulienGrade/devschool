@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "383e6c54f80f765562c32e68e7bbbf58",
+    "content-hash": "4c06f19c42302e917bccb3f9b6e83801",
     "packages": [
         {
             "name": "devschool/platform",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../packages/platform",
-                "reference": "bc363da1798d040c9d453d7e288385aa0c796d57"
+                "reference": "2a2cb892adb3395b947e4c090ddb8dae453fd6eb"
             },
             "require": {
                 "ext-pdo": "*",

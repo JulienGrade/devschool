@@ -13,7 +13,8 @@
       "type": "path",
       "url": "../../packages/platform",
       "options": {
-        "symlink": false
+        "symlink": false,
+        "reference": "config"
       }
     }
   ],
