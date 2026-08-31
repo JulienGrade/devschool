@@ -1,0 +1,11 @@
+{
+  "name": "devschool-workspace",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,css}\""
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

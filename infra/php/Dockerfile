@@ -1,6 +1,8 @@
 FROM php:8.4-cli-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libzip-dev unzip git libicu-dev libonig-dev libxml2-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libzip-dev unzip git libicu-dev libonig-dev libxml2-dev librdkafka-dev \
     && docker-php-ext-install pdo_pgsql intl opcache mbstring sockets xml \
+    && pecl install rdkafka-6.0.5 \
+    && docker-php-ext-enable rdkafka \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 ARG SERVICE

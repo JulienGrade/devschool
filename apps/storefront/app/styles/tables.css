@@ -1,1 +1,42 @@
-table{font-size:11px}th{font-size:9px;border:0;background:#eaf4f5;letter-spacing:1px}td{padding:20px 12px;border:0}tbody tr+tr{box-shadow:0 -1px 0 #edf3f3}.table-wrap .btn{font-size:10px;padding:8px 13px}.metric{background:#e6f3f5;position:relative}.metric:nth-child(2){background:#fff0d1}.metric strong{color:#0d75c2;margin-top:12px;font-size:32px;letter-spacing:-1.5px}.metric .muted{font-size:11px}.table-wrap td .small{font-size:9px}.table-wrap .text-link{font-size:11px}
+table {
+  font-size: 11px;
+}
+th {
+  font-size: 9px;
+  border: 0;
+  background: #eaf4f5;
+  letter-spacing: 1px;
+}
+td {
+  padding: 20px 12px;
+  border: 0;
+}
+tbody tr + tr {
+  box-shadow: 0 -1px 0 #edf3f3;
+}
+.table-wrap .btn {
+  font-size: 10px;
+  padding: 8px 13px;
+}
+.metric {
+  background: #e6f3f5;
+  position: relative;
+}
+.metric:nth-child(2) {
+  background: #fff0d1;
+}
+.metric strong {
+  color: #0d75c2;
+  margin-top: 12px;
+  font-size: 32px;
+  letter-spacing: -1.5px;
+}
+.metric .muted {
+  font-size: 11px;
+}
+.table-wrap td .small {
+  font-size: 9px;
+}
+.table-wrap .text-link {
+  font-size: 11px;
+}

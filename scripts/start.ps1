@@ -6,7 +6,8 @@ Invoke-Docker compose version
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 Invoke-Docker compose config -q
 Invoke-Docker compose build
-Invoke-Docker compose up -d --wait identity-db catalog-db orders-db learning-db rabbitmq
+Invoke-Docker compose up -d --wait identity-db catalog-db orders-db learning-db kafka
+Invoke-Docker compose run --rm --no-deps kafka-init
 foreach ($service in @("identity", "catalog", "orders", "learning")) {
     Invoke-Docker compose run --rm --no-deps $service php bin/console app:migrate
     Invoke-Docker compose run --rm --no-deps $service php bin/console app:seed

@@ -6,7 +6,8 @@ docker compose version >/dev/null
 if [ ! -f .env ]; then cp .env.example .env; fi
 docker compose config -q
 docker compose build
-docker compose up -d --wait identity-db catalog-db orders-db learning-db rabbitmq
+docker compose up -d --wait identity-db catalog-db orders-db learning-db kafka
+docker compose run --rm --no-deps kafka-init
 for service in identity catalog orders learning; do
   docker compose run --rm --no-deps "$service" php bin/console app:migrate
   docker compose run --rm --no-deps "$service" php bin/console app:seed

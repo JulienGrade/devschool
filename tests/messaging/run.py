@@ -29,12 +29,12 @@ def main():
         status,access=api.call('GET',f'/api/learning/courses/{course}',token=token);assert status==404,access
         print('PASS declined payment grants no access',flush=True)
         status,o=api.call('POST',f'/api/orders/{oid}/pay',{'outcome':'success'},token);assert o['status']=='paid'
-        p=service('orders',['bin/console','app:outbox','--once'],{'AMQP_DSN':'amqp://devschool:devschool-local@127.0.0.1:1/%2f'},check=False);assert p.returncode!=0
+        p=service('orders',['bin/console','app:outbox','--once'],{'KAFKA_BOOTSTRAP_SERVERS':'127.0.0.1:1'},check=False);assert p.returncode!=0
         status,access=api.call('GET',f'/api/learning/courses/{course}',token=token);assert status==404,access
-        print('PASS paid order survives unavailable broker connection',flush=True)
+        print('PASS paid order survives unavailable Kafka connection',flush=True)
         service('orders',['bin/console','app:outbox','--once'])
         status,access=api.call('GET',f'/api/learning/courses/{course}',token=token);assert status==404
-        print('PASS event waits in durable queue before consumer starts',flush=True)
+        print('PASS event waits in retained Kafka topic before consumer starts',flush=True)
         for _ in range(100):
             service('learning',['bin/console','app:consume','--once'])
             status,access=api.call('GET',f'/api/learning/courses/{course}',token=token)
@@ -43,14 +43,26 @@ def main():
         status,d=api.call('POST',f'/api/learning/lessons/{lesson}/complete',{'completed':True},token);assert status==200 and d['completed']
         status,d=api.call('GET',f'/api/learning/courses/{course}',token=token);assert d['lessons'][0]['completed'] is True
         print('PASS consumed event grants lessons; progress persists',flush=True)
-        service('orders',['bin/console','app:outbox:replay',oid]);service('orders',['bin/console','app:outbox','--once']);service('learning',['bin/console','app:consume','--once'])
+        service('orders',['bin/console','app:outbox:replay',oid]);service('orders',['bin/console','app:outbox','--once'])
+        replay_seen=False
+        for _ in range(100):
+            result=service('learning',['bin/console','app:consume','--once'])
+            if 'Handled order: '+oid in result.stdout:
+                replay_seen=True
+                break
+        assert replay_seen,'Replayed order was not consumed'
         status,d=api.call('GET','/api/learning/courses',token=token);assert len(d['items'])==1 and int(d['items'][0]['completed_count'])==1,d
         print('PASS duplicate event neither duplicates access nor resets progress',flush=True)
-        code=r"""$c=DevSchool\Platform\Broker::connect();$ch=$c->channel();DevSchool\Platform\Broker::topology($ch);[$q,$n,$cons]=$ch->queue_declare('learning.dead',true);echo $n;$ch->close();$c->close();"""
-        before=int(php(code).strip())
-        php("$c=DevSchool\\Platform\\Broker::connect();$ch=$c->channel();DevSchool\\Platform\\Broker::topology($ch);$ch->basic_publish(new PhpAmqpLib\\Message\\AMQPMessage('{not-json', ['delivery_mode'=>2]),'devschool.events','order.paid');$ch->close();$c->close();")
-        service('learning',['bin/console','app:consume','--once']);after=int(php(code).strip());assert after==before+1,(before,after)
-        print('PASS poison event routed to learning.dead',flush=True)
+        poison = '{invalid-' + uuid.uuid4().hex
+        inspect = r"""$c=DevSchool\Platform\Broker::consumer('dead-probe-""" + uuid.uuid4().hex + r"""');$c->assign([new RdKafka\TopicPartition(DevSchool\Platform\Broker::DEAD_TOPIC,0,RD_KAFKA_OFFSET_BEGINNING)]);$count=0;$deadline=microtime(true)+5;while(microtime(true)<$deadline){$m=$c->consume(500);if($m->err===RD_KAFKA_RESP_ERR_NO_ERROR){$d=json_decode($m->payload,true);if(($d['payload']??null)==="""+json.dumps(poison)+r""")$count++;}}$c->close();echo $count;"""
+        assert int(php(inspect).strip()) == 0
+        php(r"""$p=DevSchool\Platform\Broker::producer();$p->publish(DevSchool\Platform\Broker::ORDERS_TOPIC,""" + json.dumps(poison) + r""",'poison-test');""")
+        for _ in range(20):
+            service('learning',['bin/console','app:consume','--once'])
+            after=int(php(inspect).strip())
+            if after:break
+        assert after==1,after
+        print('PASS poison event published to devschool.learning.dead before offset commit',flush=True)
         status,d=api.call('POST',f'/api/learning/lessons/{lesson}/complete',{'completed':False},token);assert d['completed'] is False
         print('7/7 messaging checks passed',flush=True)
     finally:

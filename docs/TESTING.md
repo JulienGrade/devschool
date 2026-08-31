@@ -30,3 +30,7 @@ Les constructions des fronts sont réalisées dans les images Docker. Pour un tr
 `.gitlab-ci.yml` cible un runner local **shell** portant le tag `devschool-local`, avec Docker Compose, Git, Python 3 et Node 22+. Installer les dépendances système de Chromium sur le runner. Aucun runner ni dépôt distant n’est créé. La ressource partagée sérialise l’utilisation des ports 3000/3001/8080. Le nom de projet `devschool-ci-$CI_PIPELINE_ID` isole les volumes ; la CI les supprime à la fin. Ne pas exécuter ce job en parallèle de votre stack de travail sur les mêmes ports.
 
 Les résultats réellement obtenus à la livraison sont décrits dans `VALIDATION.md`. La réussite d’un test n’est pas une certification de production.
+
+
+## Mise en forme du code
+À la racine : `npm ci` puis `npm run format:check` ; `npm run format` applique Prettier au TypeScript, TSX et CSS. Les conventions PHP sont définies dans `.php-cs-fixer.dist.php` (Symfony, sans règles risquées) et peuvent être appliquées avec PHP CS Fixer 3.95 ou supérieur. Cet outillage est facultatif pour lancer la stack.

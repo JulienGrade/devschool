@@ -6,7 +6,7 @@
       "course_id": "00000000000000000000000000000068",
       "position": 4,
       "title": "Diagnostiquer une dépendance indisponible",
-      "content": "Parcours : Docker : un environnement qui tient la route\nÉtape 4 sur 4 — Diagnostiquer une dépendance indisponible\n\nCommencez par la santé des services, puis suivez une requête avec son identifiant. Distinguez une panne réseau, un refus d’authentification et une règle métier.\n\nExemple\ndocker compose logs --tail=100 orders outbox-worker learning-worker\n\nÀ vous de jouer\nArrêtez RabbitMQ, confirmez une commande puis observez l’outbox. Redémarrez le broker et vérifiez que l’accès finit par apparaître sans nouvel achat."
+      "content": "Parcours : Docker : un environnement qui tient la route\nÉtape 4 sur 4 — Diagnostiquer une dépendance indisponible\n\nCommencez par la santé des services, puis suivez une requête avec son identifiant. Distinguez une panne réseau, un refus d’authentification et une règle métier.\n\nExemple\ndocker compose logs --tail=100 orders outbox-worker learning-worker\n\nÀ vous de jouer\nArrêtez Kafka, confirmez une commande puis observez l’outbox. Redémarrez le broker et vérifiez que l’accès finit par apparaître sans nouvel achat."
     }
   ]
 }

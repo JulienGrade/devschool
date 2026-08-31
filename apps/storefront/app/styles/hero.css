@@ -1,1 +1,77 @@
-.hero{background:#F3FFFF;color:var(--ink)}.hero-inner{min-height:570px;grid-template-columns:1.04fr 1fr;gap:60px;padding-top:68px;padding-bottom:70px}.hero h1{font-size:clamp(52px,5.9vw,78px);line-height:1.12;letter-spacing:-5px;color:var(--blue);margin-top:24px;margin-bottom:26px}.hero em{color:var(--ink);background:linear-gradient(transparent 62%,#FDB228 62%,#FDB228 94%,transparent 94%);padding-right:10px}.hero p{color:#575757;font-size:14px;line-height:1.9;margin-bottom:28px}.hero .eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.4px;display:flex;gap:9px;align-items:center}.live-dot{height:7px;width:7px;background:var(--orange);border-radius:50%;display:inline-block}.hero-note{font-size:11px;color:#707070;margin-top:24px;transform:rotate(-2deg)}.hero .btn{font-size:13px}.hero .btn span{font-size:25px;line-height:1;margin-left:12px}.workbench{position:relative;padding-top:50px;padding-bottom:50px}.workbench::before{content:"";position:absolute;inset:30px -20px 10px 20px;background:#dfeff6;transform:rotate(5deg);border-radius:10px;z-index:0}.hero-copy{position:relative;z-index:1}
+.hero {
+  background: #f3ffff;
+  color: var(--ink);
+}
+.hero-inner {
+  min-height: 570px;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 60px;
+  padding-top: 68px;
+  padding-bottom: 70px;
+}
+.hero h1 {
+  font-size: clamp(52px, 5.9vw, 78px);
+  line-height: 1.12;
+  letter-spacing: -5px;
+  color: var(--blue);
+  margin-top: 24px;
+  margin-bottom: 26px;
+}
+.hero em {
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, #fdb228 62%, #fdb228 94%, transparent 94%);
+  padding-right: 10px;
+}
+.hero p {
+  color: #575757;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+.hero .eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.live-dot {
+  height: 7px;
+  width: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+.hero-note {
+  font-size: 11px;
+  color: #707070;
+  margin-top: 24px;
+  transform: rotate(-2deg);
+}
+.hero .btn {
+  font-size: 13px;
+}
+.hero .btn span {
+  font-size: 25px;
+  line-height: 1;
+  margin-left: 12px;
+}
+.workbench {
+  position: relative;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.workbench::before {
+  content: "";
+  position: absolute;
+  inset: 30px -20px 10px 20px;
+  background: #dfeff6;
+  transform: rotate(5deg);
+  border-radius: 10px;
+  z-index: 0;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
