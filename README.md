@@ -1,7 +1,7 @@
 # devschool.
 ## Du code. Des idées. Du concret.
 
-Boutique locale de formations au développement : 4 microservices Symfony, 2 applications Next.js, API Gateway Nginx, 4 bases PostgreSQL et RabbitMQ. Code en anglais, interface et documentation en français. Comfortaa et la palette bleu/orange sont embarquées ; aucune police distante n’est nécessaire.
+Boutique locale de formations au développement : 4 microservices Symfony, 2 applications Next.js, API Gateway Kong, 4 bases PostgreSQL et Apache Kafka. Code en anglais, interface et documentation en français. Comfortaa et la palette bleu/orange sont embarquées ; aucune police distante n’est nécessaire.
 
 ## Démarrer sur macOS
 Prérequis : Git et Docker Desktop démarré, avec Docker Compose v2 récent. Prévoir environ 8 Go de mémoire disponibles et plusieurs Go de disque pour les images. Les dépendances nécessitent Internet lors de la première construction.
@@ -15,16 +15,15 @@ Docker Desktop avec le moteur Linux/WSL2, Git et PowerShell.
 cd devschool
 powershell -ExecutionPolicy Bypass -File .\scripts\start.ps1
 ```
-Le script crée `.env` à partir de `.env.example`, construit les images, attend PostgreSQL et RabbitMQ, applique les migrations, charge les données manquantes puis démarre les applications. Il peut être relancé sans écraser les modifications du catalogue ou les progressions. Aucune installation locale de PHP, Composer, Node ou PostgreSQL n’est nécessaire pour ce lancement.
+Le script crée `.env` à partir de `.env.example`, construit les images, attend PostgreSQL et Apache Kafka, crée les topics, applique les migrations, charge les données manquantes puis démarre les applications. Il peut être relancé sans écraser les modifications du catalogue ou les progressions. Aucune installation locale de PHP, Composer, Node ou PostgreSQL n’est nécessaire pour ce lancement.
 
 | Espace | Adresse par défaut |
 |---|---|
 | Boutique et espace apprenant | http://localhost:3000 |
 | Administration | http://localhost:3001 |
 | API Gateway | http://localhost:8080 |
-| Interface RabbitMQ | http://localhost:15672 |
 
-Utiliser **localhost** pour les interfaces, car c’est l’origine attendue par leur protection des mutations. Les ports de la boutique, de l’administration et du gateway sont modifiables dans `.env`. Pour changer aussi le nom d’hôte, adapter `APP_ORIGIN` dans Compose. Aucun port de base de données n’est exposé.
+Utiliser **localhost** pour les interfaces, car c’est l’origine attendue par leur protection des mutations. Les ports de la boutique, de l’administration et du gateway sont modifiables dans `.env`. Pour changer aussi le nom d’hôte, adapter `APP_ORIGIN` dans Compose. Les bases et Kafka restent sur le réseau Docker interne ; aucune interface de gestion Kafka ou Kong n’est exposée.
 
 ## Comptes de démonstration
 | Rôle | Adresse | Mot de passe |
@@ -32,7 +31,6 @@ Utiliser **localhost** pour les interfaces, car c’est l’origine attendue par
 | Administrateur | admin@devschool.local | AdminDevSchool2026! |
 | Apprenante | alice@devschool.local | AliceDevSchool2026! |
 | Apprenant | bob@devschool.local | BobDevSchool2026! |
-| RabbitMQ | devschool | devschool-local |
 
 Ces identifiants sont publics et réservés au développement local. Les seeds n’écrasent pas un compte existant : changer un mot de passe déjà créé demande une mise à jour explicite de la base ou une remise à zéro volontaire.
 
@@ -50,7 +48,7 @@ Ces identifiants sont publics et réservés au développement local. Les seeds n
 ## Architecture
 ```mermaid
 flowchart TD
-  Store["Boutique Next.js :3000"] --> Gateway["API Gateway Nginx :8080"]
+  Store["Boutique Next.js :3000"] --> Gateway["API Gateway Kong :8080"]
   Admin["Administration Next.js :3001"] --> Gateway
   Gateway --> Identity["Identité Symfony"]
   Gateway --> Catalog["Catalogue Symfony"]
@@ -59,8 +57,8 @@ flowchart TD
   Orders -->|"devis HTTP interne"| Catalog
   Learning -->|"vérification de référence"| Catalog
   Orders --> Outbox["Outbox SQL"]
-  Outbox --> Rabbit["RabbitMQ"]
-  Rabbit --> Learning
+  Outbox --> Kafka["Kafka : order.paid"]
+  Kafka --> Learning
   Identity --> IDB["PostgreSQL identité"]
   Catalog --> CDB["PostgreSQL catalogue"]
   Orders --> ODB["PostgreSQL commandes"]
@@ -70,12 +68,14 @@ Les fronts ont chacun un BFF Next.js qui conserve la session dans un cookie Http
 
 Le dépôt est un monorepo. `packages/platform` partage des primitives techniques ; les règles métier restent dans `services`. Une bibliothèque commune implique de coordonner ses évolutions, mais pas de partager une base de données.
 
+Kafka 4.1.1 fonctionne en KRaft avec un broker local. Le topic `devschool.order.paid` comporte trois partitions ; le groupe `devschool-learning-v1` ouvre les accès. Les messages invalides sont conservés dans `devschool.learning.dead`. Kong 3.9.3 charge ses routes et plugins depuis `infra/gateway/kong.yml`, sans base de données dédiée.
+
 ## Arborescence
 - `apps/storefront`, `apps/admin` : App Router Next.js, TypeScript, CSS, BFF et cookies.
 - `services/identity`, `catalog`, `orders`, `learning` : API Symfony 7.4 LTS et commandes console.
-- `packages/platform` : PDO, JWT, erreurs, migrations, seeds et connexion AMQP.
-- `infra` : images PHP 8.4 / Node 22 et gateway Nginx.
-- `tests` : 170 scénarios API, intégration AMQP et parcours navigateur.
+- `packages/platform` : PDO, JWT, erreurs, migrations, seeds et transport Kafka (php-rdkafka).
+- `infra` : images PHP 8.4 / Node 22 et gateway Kong DB-less.
+- `tests` : 170 scénarios API, intégration Kafka et parcours navigateur.
 - `docs/project` : cadrage, sprints, tâches et historique.
 
 ## Arrêter et reprendre
@@ -107,4 +107,4 @@ L’adresse pourra être remplacée par votre adresse Git vérifiée pour les fu
 - [Résultats de validation](docs/VALIDATION.md)
 - [Gestion du projet](docs/project/BACKLOG.md)
 
-Références : [Symfony 7.4](https://symfony.com/doc/7.4/index.html), [Next.js](https://nextjs.org/docs), [RabbitMQ publisher confirms](https://www.rabbitmq.com/docs/confirms). Le projet vise une utilisation locale ; les limites et prérequis d’une mise en production sont décrits dans SECURITY.md.
+Références : [Symfony 7.4](https://symfony.com/doc/7.4/index.html), [Next.js](https://nextjs.org/docs), [Apache Kafka](https://kafka.apache.org/documentation/), [Kong DB-less](https://developer.konghq.com/gateway/db-less-mode/). Le projet vise une utilisation locale ; les limites et prérequis d’une mise en production sont décrits dans SECURITY.md.

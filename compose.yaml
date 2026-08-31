@@ -241,12 +241,12 @@ services:
     - bin/console
     - app:consume
   gateway:
-    image: nginx:1.28-alpine
+    image: kong:3.9.3
     restart: unless-stopped
     volumes:
-    - ./infra/gateway/default.conf:/etc/nginx/conf.d/default.conf:ro
+    - ./infra/gateway/kong.yml:/kong/declarative/kong.yml:ro
     ports:
-    - 127.0.0.1:${GATEWAY_PORT:-8080}:8080
+    - 127.0.0.1:${GATEWAY_PORT:-8080}:8000
     depends_on:
       identity:
         condition: service_healthy
@@ -256,6 +256,24 @@ services:
         condition: service_healthy
       learning:
         condition: service_healthy
+    environment:
+      KONG_DATABASE: 'off'
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_ADMIN_LISTEN: 'off'
+      KONG_STATUS_LISTEN: 0.0.0.0:8100
+      KONG_HEADERS: 'off'
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_NGINX_WORKER_PROCESSES: '2'
+    healthcheck:
+      test:
+      - CMD
+      - kong
+      - health
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
   storefront:
     build:
       context: .
@@ -266,7 +284,7 @@ services:
     ports:
     - 127.0.0.1:${STOREFRONT_PORT:-3000}:3000
     environment:
-      GATEWAY_URL: http://gateway:8080
+      GATEWAY_URL: http://gateway:8000
       APP_ORIGIN: http://localhost:${STOREFRONT_PORT:-3000}
       SESSION_COOKIE: devschool_storefront
       COOKIE_SECURE: 'false'
@@ -282,7 +300,7 @@ services:
     ports:
     - 127.0.0.1:${ADMIN_PORT:-3001}:3000
     environment:
-      GATEWAY_URL: http://gateway:8080
+      GATEWAY_URL: http://gateway:8000
       APP_ORIGIN: http://localhost:${ADMIN_PORT:-3001}
       SESSION_COOKIE: devschool_admin
       COOKIE_SECURE: 'false'

@@ -12,7 +12,7 @@ Sous Windows : `python tests/api/run.py`. Bibliothèque standard Python 3.10+ un
 ```sh
 python3 tests/messaging/run.py
 ```
-Ce test suspend les deux workers via Compose et les redémarre dans un bloc finally. Il confirme l’absence d’accès après refus, la conservation de la commande après une erreur de connexion AMQP, la présence du message avant démarrage du consommateur, la création de l’accès, la progression, le rejeu sans doublon et le routage d’un message invalide en DLQ. La simulation d’indisponibilité utilise volontairement une destination AMQP injoignable pour le publisher ; elle ne prétend pas simuler tous les types de panne d’un cluster RabbitMQ.
+Ce test suspend les deux workers via Compose et les redémarre dans un bloc finally. Il confirme l’absence d’accès après refus, la conservation de la commande après une erreur de connexion Kafka, la conservation de l’événement dans un topic avant démarrage du consommateur, la création de l’accès, la progression, le rejeu sans doublon et le publication confirmée d’un message invalide dans le topic DLQ avant validation de son offset. La simulation d’indisponibilité utilise volontairement une adresse Kafka injoignable pour le publisher ; elle ne prétend pas simuler tous les types de panne d’un cluster Kafka.
 
 ## Navigateur
 ```sh

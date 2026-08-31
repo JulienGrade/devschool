@@ -1,40 +1,32 @@
 # Validation de livraison
 
-Vérifications effectuées lors de la création effective du livrable le 2 décembre 2026. Les dates Git de juin à août 2026 sont reconstituées et indépendantes de cette recette.
+La recette de migration Kafka/Kong a été effectuée le 9 décembre 2026. Les dates Git de juin à août 2026 sont reconstituées et indépendantes de cette recette.
 
 | Contrôle | Résultat observé |
 |---|---|
-| API HTTP via Nginx et quatre services Symfony | **170 / 170 scénarios passent** |
-| PostgreSQL réel | 17.12 ; migrations et seeds appliqués aux quatre bases |
-| RabbitMQ réel | 4.0.5 ; publication, attente en queue, consommation et rejeu vérifiés |
-| Livraison différée, refus, progression et DLQ | **7 / 7 contrôles passent** |
-| Construction boutique Next.js | Réussie, compilation et vérification TypeScript |
-| Construction administration Next.js | Réussie, compilation et vérification TypeScript |
-| Navigateur Chromium headless | Parcours complet réussi |
-| Boutique mobile | Contrôlée à 390 × 844, sans débordement horizontal |
-| Boutique desktop / administration | Contrôlées à 1440 × 1000 ; captures dans previews |
-| Cookie HttpOnly / rejet d’origine étrangère | Vérifiés dans le navigateur |
-| Syntaxe PHP | 32 fichiers PHP vérifiés, configuration de formatage comprise |
-| Syntaxe Python et données JSON | Valides |
-| Formatage TypeScript / TSX / CSS | Prettier valide |
+| API HTTP, quatre services Symfony | **170 / 170 scénarios passent** |
+| PostgreSQL réel | 17.12 ; migrations et fixtures appliquées aux quatre bases |
+| Kafka réel | 4.1.1 en KRaft ; trois partitions pour les commandes, une pour la DLQ |
+| Transport PHP réel | php-rdkafka 6.0.5 / librdkafka 2.8.0 |
+| Livraison différée, refus, progression, rejeu et DLQ | **7 / 7 contrôles passent** |
+| Configuration Kong 3.9.3 | `kong config parse` réussi, routes et schémas des plugins valides |
+| Exécution complète Kong | Non validée : sockets Unix interdits dans l’environnement de recette |
+| Navigateur Chromium headless | Recherche, inscription, cookie HttpOnly, refus puis paiement accepté, accès et progression : réussi |
+| Affichage mobile | Parcours à 390 × 844 sans débordement horizontal |
+| Administration et protection d’origine | Connexion et dashboard, mutation d’origine étrangère rejetée |
+| Builds Next.js de production | Builds existants réutilisés ; sources des deux fronts inchangées |
+| Syntaxe PHP et Python, données JSON | Vérifiées |
 | Conventions PHP | PHP CS Fixer, règles Symfony non risquées |
-| Scripts Bash | `bash -n` réussi |
+| Script Bash | `bash -n` réussi |
 | Configuration Compose | `compose config -q` réussi avec Compose 2.26.1 |
-| Composer | Résolution des quatre services réussie ; aucune alerte rapportée lors de la résolution |
-| npm production, boutique | Aucune vulnérabilité rapportée au moment de la vérification |
-
-Le test navigateur couvre la recherche, l’ajout au panier, l’inscription, la session, un paiement refusé puis accepté, l’ouverture automatique de l’accès, une leçon terminée conservée après rechargement, le mobile, la connexion administrateur, son tableau de bord et la protection des mutations contre une origine étrangère. Aucune erreur JavaScript non gérée n’a été relevée sur ce parcours. Les formulaires d’administration sont couverts via leurs API ; toutes leurs interactions ne font pas l’objet de tests navigateur.
+| Composer | Résolution des quatre services réussie |
+| Git | 300 commits non vides JulienGrade, dates conservées, intégrité contrôlée après extraction |
 
 ## Portée de la recette
-Le moteur Docker n’est pas disponible dans l’environnement de création. Les services ont donc été exécutés nativement avec PHP 8.4.28, PostgreSQL 17.12, RabbitMQ 4.0.5, Nginx 1.26 et les builds Next.js de production. La recette vérifie les vrais échanges HTTP et AMQP. Elle ne constitue pas un lancement réussi des images Docker livrées. La configuration Compose a été analysée, mais la construction des images et les scripts PowerShell devront être confirmés sur la machine Windows/macOS cible avec Docker Desktop.
+Le moteur Docker n’est pas disponible dans l’environnement de création. PHP 8.4.28, PostgreSQL, Kafka et les builds Next.js de production ont fonctionné nativement. Un répartiteur HTTP réservé à la recette, extérieur au dépôt livré, a envoyé les requêtes vers les vrais services. Il ne simule pas les plugins Kong : la réussite des tests API et navigateur ne valide donc pas le comportement du gateway en exécution. Le parseur officiel Kong 3.9.3 a validé sa configuration déclarative ; son démarrage natif échoue sur la création des sockets Unix autorisées normalement dans les conteneurs Docker.
 
-Aucune facturation ou transaction bancaire réelle n’a été effectuée. Les tests ajoutent leurs propres comptes et commandes dans des bases de recette non incluses dans l’archive. Les données livrées sont les fixtures du dépôt, initialisées au premier lancement.
+Les images livrées n’ont pas été construites ni démarrées ici. Le lancement complet Compose, la disponibilité des images et le script PowerShell restent à confirmer sur Windows/macOS avec Docker Desktop. Les captures déjà présentes dans `previews` correspondent à l’interface conservée, validée lors de la recette initiale du 2 décembre.
 
-## Défauts corrigés pendant la recette
-- Conservation des événements lorsque le broker refuse ou ne route pas une publication.
-- Heartbeats effectués sur la connexion AMQP et reconnexion SQL du publisher après erreur.
-- Isolation des leçons de test afin de rendre les scénarios relançables.
-- Débordement horizontal de la bande éditoriale sur mobile.
-- Remplacement des flèches textuelles par des tracés SVG.
+Les contrôles Kafka utilisent de vrais topics : publication indisponible sans perte de l’outbox, événement conservé sans consommateur actif, création d’accès, progression conservée, consommation explicite d’un rejeu et publication d’un JSON invalide en DLQ. Les offsets sont validés après le traitement PostgreSQL ou la confirmation de la DLQ.
 
-Un résultat positif ne couvre pas la charge, un cluster multibroker, une longue durée d’exploitation ou une mise en production.
+Aucune facturation ou transaction bancaire réelle n’a été effectuée. Les tests ajoutent leurs propres comptes et commandes dans des bases jetables non incluses dans l’archive. Les données livrées sont les fixtures du dépôt, initialisées au premier lancement. La recette ne couvre pas la charge, un cluster multibroker, une longue durée d’exploitation ou une mise en production.

@@ -1,0 +1,77 @@
+_format_version: '3.0'
+_transform: true
+services:
+- name: identity
+  url: http://identity:8000
+  connect_timeout: 3000
+  read_timeout: 15000
+  write_timeout: 15000
+  retries: 0
+  routes:
+  - name: identity-api
+    paths:
+    - /api/auth/
+    strip_path: false
+- name: catalog
+  url: http://catalog:8000
+  connect_timeout: 3000
+  read_timeout: 15000
+  write_timeout: 15000
+  retries: 0
+  routes:
+  - name: catalog-api
+    paths:
+    - /api/courses
+    - /api/admin/courses
+    strip_path: false
+- name: orders
+  url: http://orders:8000
+  connect_timeout: 3000
+  read_timeout: 15000
+  write_timeout: 15000
+  retries: 0
+  routes:
+  - name: orders-api
+    paths:
+    - /api/orders
+    - /api/admin/orders
+    strip_path: false
+- name: learning
+  url: http://learning:8000
+  connect_timeout: 3000
+  read_timeout: 15000
+  write_timeout: 15000
+  retries: 0
+  routes:
+  - name: learning-api
+    paths:
+    - /api/learning
+    strip_path: false
+- name: health
+  url: http://identity:8000
+  routes:
+  - name: health
+    paths:
+    - /health
+    strip_path: false
+    methods:
+    - GET
+plugins:
+- name: correlation-id
+  config:
+    header_name: X-Request-Id
+    generator: uuid
+    echo_downstream: true
+- name: response-transformer
+  config:
+    add:
+      headers:
+      - X-Content-Type-Options:nosniff
+- name: rate-limiting
+  config:
+    second: 20
+    policy: local
+    limit_by: ip
+- name: request-size-limiting
+  config:
+    allowed_payload_size: 1

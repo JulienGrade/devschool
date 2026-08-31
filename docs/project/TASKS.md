@@ -300,5 +300,5 @@ Chaque ligne correspond à un commit. Historique reconstitué ; tâches de code,
 - [x] DS-296 fix: supprimer le débordement mobile et dessiner des flèches indépendantes des polices
 - [x] DS-297 docs: consigner les tâches et les revues de sprint
 - [x] DS-298 docs: consigner la validation et les aperçus des interfaces
-- [x] DS-299 build: configurer Prettier et PHP CS Fixer
-- [x] DS-300 docs: ajouter le guide de démarrage local avec Docker
+- [x] DS-299 feat: transmettre les commandes et ouvrir les accès avec Kafka
+- [x] DS-300 feat: exposer les API avec Kong et documenter la stack locale
